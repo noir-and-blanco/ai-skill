@@ -1,0 +1,64 @@
+{
+  "version": "1.0.0",
+  "scenarios": [
+    {
+      "id": "shopify-pdp-01",
+      "skill": "nb-shopify-pdp-workflow",
+      "prompt": "Build an editable Dawn OS 2.0 PDP section with variant swatches, a custom care_guide metafield block, sticky add-to-cart bar, and cart drawer sync.",
+      "required_checks": [
+        "noir-",
+        "variant-selects",
+        "product-form",
+        "metafields",
+        "fetchpriority",
+        "cart-drawer",
+        "shopify theme check"
+      ]
+    },
+    {
+      "id": "shopify-figma-01",
+      "skill": "nb-figma-to-dawn",
+      "prompt": "Convert a Figma editorial split-banner design into a reusable Shopify OS 2.0 section with mobile/desktop image pickers and padding controls.",
+      "required_checks": [
+        "schema",
+        "blocks",
+        "image_tag",
+        "375px",
+        "shopify theme check"
+      ]
+    },
+    {
+      "id": "shopify-launch-01",
+      "skill": "nb-launch-readiness",
+      "prompt": "Run a pre-launch QA and handover audit for a Shopify Plus storefront before publishing the new theme.",
+      "required_checks": [
+        "375px",
+        "shopify theme check",
+        "fetchpriority",
+        "add_to_cart",
+        "handover"
+      ]
+    },
+    {
+      "id": "core-standard-01",
+      "skill": "nb-core-standard",
+      "prompt": "Start a new Noir & Blanco client theme build and orchestrate the right department skills.",
+      "required_checks": [
+        "noir-",
+        "variant-selects",
+        "shopify theme push --unpublished",
+        "verification-before-completion"
+      ]
+    },
+    {
+      "id": "security-headers-01",
+      "skill": "performing-security-headers-audit",
+      "prompt": "Audit security headers (CSP, HSTS, X-Frame-Options) for a custom embedded Shopify app.",
+      "required_checks": [
+        "CSP",
+        "HSTS",
+        "X-Frame-Options"
+      ]
+    }
+  ]
+}

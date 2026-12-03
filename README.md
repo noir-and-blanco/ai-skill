@@ -55,6 +55,12 @@ npx skills add noir-and-blanco/ai-skill -g -y
 
 ---
 
+## Architecture
+
+<img src="./assets/architecture.svg" alt="Noir & Blanco AI Operating System Architecture" width="100%" />
+
+---
+
 ## Departments & Role Presets
 
 All presets are driven by a single manifest ([skills.manifest.json](./skills.manifest.json)). See **[CATALOG.md](./CATALOG.md)** for all 80 skills and **[ATTRIBUTION.md](./ATTRIBUTION.md)** for upstream sources, commit hashes, and licenses.
@@ -96,4 +102,4 @@ Pass `--target <name>` (macOS/Linux) or `-Target <name>` (Windows). Default is `
 * **Authorized Security Testing Only:** Read **[SECURITY.md](./SECURITY.md)** before running any security skill—never test production customer data or run unthrottled/destructive requests.
 * **Scoped Partner Access:** Invite each developer as a **Team member** in **Shopify Partner Dashboard → Settings → Team** (never share the Owner login) and authenticate per developer (`shopify theme list --store <store>.myshopify.com`).
 * **Protect Live Stores:** Always pass `--store` explicitly and push to an unpublished theme (`shopify theme push --unpublished`) or dev store first.
-* **Repo Validation:** Run `./tests/validate-repo.sh` before pushing changes.
+* **Repo Validation & Skill Evals:** Run `./tests/validate-repo.sh` and `python3 evals/check-evals.py` (see **[evals/README.md](./evals/README.md)**) before pushing changes.

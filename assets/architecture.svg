@@ -1,0 +1,34 @@
+<svg width="1200" height="470" viewBox="0 0 1200 470" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="470" rx="16" fill="#09090B" stroke="#27272A" stroke-width="1.5"/>
+
+  <!-- Top Core Layer -->
+  <rect x="40" y="32" width="1120" height="84" rx="12" fill="#111115" stroke="#3F3F46" stroke-width="1"/>
+  <text x="600" y="66" text-anchor="middle" fill="#FFFFFF" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">NOIR &amp; BLANCO CORE (nb-core-standard)</text>
+  <text x="600" y="94" text-anchor="middle" fill="#A1A1AA" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="14">Agency standards  ·  Brand rules  ·  noir- coding conventions  ·  Project context</text>
+
+  <!-- 2x2 Department Grid -->
+  <!-- Shopify -->
+  <rect x="40" y="138" width="548" height="96" rx="12" fill="#111115" stroke="#95BF47" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="68" y="175" fill="#BEF264" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="700">Shopify &amp; E-Commerce</text>
+  <text x="68" y="204" fill="#A1A1AA" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="14">nb-shopify-pdp-workflow  ·  Dawn OS 2.0  ·  Metafields  ·  Apps</text>
+
+  <!-- Design -->
+  <rect x="612" y="138" width="548" height="96" rx="12" fill="#111115" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="640" y="175" fill="#7DD3FC" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="700">Design &amp; Motion</text>
+  <text x="640" y="204" fill="#A1A1AA" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="14">nb-figma-to-dawn  ·  Hallmark  ·  UI/UX Pro Max  ·  Lenis &amp; GSAP</text>
+
+  <!-- SEO & CRO -->
+  <rect x="40" y="252" width="548" height="96" rx="12" fill="#111115" stroke="#F59E0B" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="68" y="289" fill="#FCD34D" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="700">SEO, CRO &amp; Analytics</text>
+  <text x="68" y="318" fill="#A1A1AA" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="14">seo-audit  ·  ai-seo  ·  Schema  ·  Conversion Tracking  ·  Ads</text>
+
+  <!-- QA & Delivery -->
+  <rect x="612" y="252" width="548" height="96" rx="12" fill="#111115" stroke="#A855F7" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="640" y="289" fill="#D8B4FE" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="700">QA, Security &amp; Delivery</text>
+  <text x="640" y="318" fill="#A1A1AA" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="14">nb-launch-readiness  ·  Browser QA  ·  Security  ·  Handover</text>
+
+  <!-- Bottom Orchestration Layer -->
+  <rect x="40" y="368" width="1120" height="72" rx="12" fill="#111115" stroke="#3F3F46" stroke-width="1"/>
+  <text x="600" y="398" text-anchor="middle" fill="#FFFFFF" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="800" letter-spacing="1.2">WORKFLOW ORCHESTRATION</text>
+  <text x="600" y="423" text-anchor="middle" fill="#D4D4D8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="14">Understand task  →  Select skills  →  Execute  →  Verify (evals &amp; theme check)  →  Deliver</text>
+</svg>

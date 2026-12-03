@@ -39,7 +39,10 @@ for root, dirs, files in os.walk(skills_dir):
 print(f"✓ Validated {len(disk_skills)} skills, zero broken symlinks, zero manifest drift.")
 PY
 
-echo "3. Running install.sh --list and --dry-run smoke test..."
+echo "3. Running skill evaluation checks..."
+python3 evals/check-evals.py
+
+echo "4. Running install.sh --list and --dry-run smoke test..."
 ./install.sh --list >/dev/null
 ./install.sh --shopify --seo --dry-run --path /tmp/nb-skill-smoke-test >/dev/null
 
