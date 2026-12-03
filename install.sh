@@ -15,7 +15,13 @@ SHOPIFY_SKILLS=(
 
 DESIGN_SKILLS=(
   hallmark ui-ux-pro-max frontend-design design-taste-frontend
-  landing-page-design responsive-design gsap-core gsap-scrolltrigger gsap-performance
+  landing-page-design responsive-design animate-ui
+)
+
+MOTION_SKILLS=(
+  cinematic-gsap-lenis-motion-system scroll-experience threejs-skills
+  gsap-core gsap-scrolltrigger gsap-timeline gsap-plugins gsap-utils
+  gsap-frameworks gsap-react gsap-performance
 )
 
 SEO_SKILLS=(
@@ -24,13 +30,20 @@ SEO_SKILLS=(
 
 MARKETING_SKILLS=(
   ads ad-creative cro ab-testing analytics attribution conversion-tracking
-  copywriting copy-editing emails sms popups
+  copywriting copy-editing emails sms popups reverse-engineer-marketing
 )
 
 DEV_SKILLS=(
-  brainstorming writing-plans executing-plans systematic-debugging
+  gstack brainstorming writing-plans executing-plans systematic-debugging
   test-driven-development browser-qa web-perf verification-before-completion
   requesting-code-review receiving-code-review github
+)
+
+CLONE_SKILLS=(
+  reverse-engineer-anything reverse-engineer-marketing
+  replica-recon replica-architect replica-brand replica-design
+  replica-build replica-backend replica-diff replica-test
+  replica-deploy replica-launch replica-entrepreneur
 )
 
 usage() {
@@ -38,12 +51,14 @@ usage() {
 Usage: ./install.sh [OPTIONS]
 
 Presets (choose one, default: --all):
-  --all         Install all 43 curated skills (default)
+  --all         Install all 66 curated skills (default)
   --shopify     Install Shopify & E-Commerce skills + core Dev workflow
   --design      Install UI/UX, Brand & Motion Design skills
+  --motion      Install Lenis, GSAP & Three.js 3D motion skills
   --seo         Install SEO & AI Search skills
-  --marketing   Install Performance Marketing, CRO & Analytics skills
-  --dev         Install Development, QA & Performance skills
+  --marketing   Install Performance Marketing, CRO, Ads, Funnel & SEO skills
+  --dev         Install Development, gstack, QA & Performance skills
+  --clone       Install Reverse Engineering & Replica cloning suite
 
 Options:
   --symlink     Symlink skill folders instead of copying (easy `git pull` updates)
@@ -57,9 +72,11 @@ while [[ $# -gt 0 ]]; do
     --all) PRESET="all" ;;
     --shopify) PRESET="shopify" ;;
     --design) PRESET="design" ;;
+    --motion) PRESET="motion" ;;
     --seo) PRESET="seo" ;;
     --marketing) PRESET="marketing" ;;
     --dev) PRESET="dev" ;;
+    --clone) PRESET="clone" ;;
     -h|--help) usage; exit 0 ;;
     *)
       echo "Unknown option: $1" >&2
@@ -78,10 +95,13 @@ case "${PRESET}" in
     done
     ;;
   shopify)
-    SELECTED_SKILLS=("${SHOPIFY_SKILLS[@]}" systematic-debugging verification-before-completion github)
+    SELECTED_SKILLS=("${SHOPIFY_SKILLS[@]}" gstack systematic-debugging verification-before-completion github)
     ;;
   design)
-    SELECTED_SKILLS=("${DESIGN_SKILLS[@]}")
+    SELECTED_SKILLS=("${DESIGN_SKILLS[@]}" "${MOTION_SKILLS[@]}")
+    ;;
+  motion)
+    SELECTED_SKILLS=("${MOTION_SKILLS[@]}")
     ;;
   seo)
     SELECTED_SKILLS=("${SEO_SKILLS[@]}")
@@ -91,6 +111,9 @@ case "${PRESET}" in
     ;;
   dev)
     SELECTED_SKILLS=("${DEV_SKILLS[@]}")
+    ;;
+  clone)
+    SELECTED_SKILLS=("${CLONE_SKILLS[@]}")
     ;;
 esac
 
