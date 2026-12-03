@@ -3,10 +3,11 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SOURCE_DIR="${SCRIPT_DIR}/skills"
-TARGET_DIR="${HOME}/.gemini/config/skills"
 
 MODE="copy"
 PRESET="all"
+TARGET="antigravity"
+CUSTOM_PATH=""
 
 SHOPIFY_SKILLS=(
   shopify shopify-liquid-themes liquid-theme-standards liquid-theme-a11y
@@ -46,12 +47,26 @@ CLONE_SKILLS=(
   replica-deploy replica-launch replica-entrepreneur
 )
 
+SECURITY_SKILLS=(
+  testing-api-security-with-owasp-top-10
+  testing-api-authentication-weaknesses
+  testing-api-for-broken-object-level-authorization
+  testing-for-broken-access-control
+  testing-for-xss-vulnerabilities
+  testing-cors-misconfiguration
+  testing-oauth2-implementation-flaws
+  testing-jwt-token-security
+  testing-for-sensitive-data-exposure
+  implementing-secrets-scanning-in-ci-cd
+  securing-github-actions-workflows
+)
+
 usage() {
   cat <<'EOF'
 Usage: ./install.sh [OPTIONS]
 
 Presets (choose one, default: --all):
-  --all         Install all 66 curated skills (default)
+  --all         Install all 77 curated skills (default)
   --shopify     Install Shopify & E-Commerce skills + core Dev workflow
   --design      Install UI/UX, Brand & Motion Design skills
   --motion      Install Lenis, GSAP & Three.js 3D motion skills
@@ -59,10 +74,21 @@ Presets (choose one, default: --all):
   --marketing   Install Performance Marketing, CRO, Ads, Funnel & SEO skills
   --dev         Install Development, gstack, QA & Performance skills
   --clone       Install Reverse Engineering & Replica cloning suite
+  --security    Install Application, API, Storefront & CI/CD Security skills
+
+LLM Targets (choose one, default: --target antigravity):
+  --target antigravity   ~/.gemini/config/skills
+  --target claude        ~/.claude/skills (Claude Code)
+  --target codex         ~/.codex/skills (OpenAI Codex)
+  --target cursor        ~/.cursor/skills (Cursor)
+  --target opencode      ~/.config/opencode/skills (OpenCode)
+  --target agents        ~/.agents/skills (Universal Agent Skills standard)
+  --target all           Install into ALL major LLM skill directories above
+  --path <dir>           Install into a custom directory (e.g. ./.agents/skills)
 
 Options:
-  --symlink     Symlink skill folders instead of copying (easy `git pull` updates)
-  -h, --help    Show this help message
+  --symlink              Symlink skill folders instead of copying (easy `git pull` updates)
+  -h, --help             Show this help message
 EOF
 }
 
@@ -77,6 +103,17 @@ while [[ $# -gt 0 ]]; do
     --marketing) PRESET="marketing" ;;
     --dev) PRESET="dev" ;;
     --clone) PRESET="clone" ;;
+    --security) PRESET="security" ;;
+    --target)
+      shift
+      [[ $# -gt 0 ]] || { echo "Missing value for --target" >&2; exit 1; }
+      TARGET="$1"
+      ;;
+    --path)
+      shift
+      [[ $# -gt 0 ]] || { echo "Missing value for --path" >&2; exit 1; }
+      CUSTOM_PATH="$1"
+      ;;
     -h|--help) usage; exit 0 ;;
     *)
       echo "Unknown option: $1" >&2
@@ -115,29 +152,61 @@ case "${PRESET}" in
   clone)
     SELECTED_SKILLS=("${CLONE_SKILLS[@]}")
     ;;
+  security)
+    SELECTED_SKILLS=("${SECURITY_SKILLS[@]}")
+    ;;
 esac
 
-mkdir -p "${TARGET_DIR}"
+TARGET_DIRS=()
+if [[ -n "${CUSTOM_PATH}" ]]; then
+  TARGET_DIRS=("${CUSTOM_PATH}")
+else
+  case "${TARGET}" in
+    antigravity) TARGET_DIRS=("${HOME}/.gemini/config/skills") ;;
+    claude)      TARGET_DIRS=("${HOME}/.claude/skills") ;;
+    codex)       TARGET_DIRS=("${HOME}/.codex/skills") ;;
+    cursor)      TARGET_DIRS=("${HOME}/.cursor/skills") ;;
+    opencode)    TARGET_DIRS=("${HOME}/.config/opencode/skills") ;;
+    agents)      TARGET_DIRS=("${HOME}/.agents/skills") ;;
+    all)
+      TARGET_DIRS=(
+        "${HOME}/.gemini/config/skills"
+        "${HOME}/.claude/skills"
+        "${HOME}/.codex/skills"
+        "${HOME}/.cursor/skills"
+        "${HOME}/.config/opencode/skills"
+        "${HOME}/.agents/skills"
+      )
+      ;;
+    *)
+      echo "Unknown target: ${TARGET}" >&2
+      usage
+      exit 1
+      ;;
+  esac
+fi
 
-count=0
-for skill_name in "${SELECTED_SKILLS[@]}"; do
-  skill_path="${SOURCE_DIR}/${skill_name}"
-  if [[ ! -d "${skill_path}" ]]; then
-    echo "Skipping missing skill: ${skill_name}" >&2
-    continue
-  fi
+for target_dir in "${TARGET_DIRS[@]}"; do
+  mkdir -p "${target_dir}"
+  count=0
+  for skill_name in "${SELECTED_SKILLS[@]}"; do
+    skill_path="${SOURCE_DIR}/${skill_name}"
+    if [[ ! -d "${skill_path}" ]]; then
+      echo "Skipping missing skill: ${skill_name}" >&2
+      continue
+    fi
 
-  dest="${TARGET_DIR}/${skill_name}"
-  rm -rf "${dest}"
-  if [[ "${MODE}" == "symlink" ]]; then
-    ln -s "${skill_path}" "${dest}"
-  else
-    cp -R "${skill_path}" "${dest}"
-  fi
-  echo "  ✓ ${skill_name} (${MODE})"
-  count=$((count + 1))
+    dest="${target_dir}/${skill_name}"
+    rm -rf "${dest}"
+    if [[ "${MODE}" == "symlink" ]]; then
+      ln -s "${skill_path}" "${dest}"
+    else
+      cp -R "${skill_path}" "${dest}"
+    fi
+    count=$((count + 1))
+  done
+  echo "✓ Installed ${count} skills (preset: ${PRESET}, mode: ${MODE}) → ${target_dir}"
 done
 
 echo ""
-echo "Installed ${count} skills (preset: ${PRESET}) into ${TARGET_DIR}."
-echo "Restart Antigravity or start a new session to load the updated skills."
+echo "Done! Restart your AI coding tool (or start a new session) to load the skills."

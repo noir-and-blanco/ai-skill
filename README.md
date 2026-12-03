@@ -1,26 +1,32 @@
 <div align="center">
 
-# Noir & Blanco — AI Skills Pack
+# Noir & Blanco — Universal AI Skills Pack
 
-**A production-ready Antigravity skills repository for Shopify agencies, storefront designers, motion developers, SEO specialists, performance marketers, and engineering teams.**
+**A production-ready, cross-LLM skills repository for Shopify, storefront design, motion, SEO, performance marketing, engineering, cloning, and application security.**
 
-![Skills](https://img.shields.io/badge/Skills-66_Curated-111111?style=for-the-badge)
-![Departments](https://img.shields.io/badge/Departments-6_Teams-0A66C2?style=for-the-badge)
+![Skills](https://img.shields.io/badge/Skills-77_Curated-111111?style=for-the-badge)
+![Departments](https://img.shields.io/badge/Departments-7_Teams-0A66C2?style=for-the-badge)
+![LLMs](https://img.shields.io/badge/Compatible-Claude_%7C_Codex_%7C_Cursor_%7C_Antigravity_%7C_OpenCode-6E40C9?style=for-the-badge)
 ![Shopify](https://img.shields.io/badge/Shopify-CLI_%26_Liquid_Ready-95BF47?style=for-the-badge)
-![Install](https://img.shields.io/badge/Setup-One_Command-6E40C9?style=for-the-badge)
 
 </div>
 
 ---
 
-## Why This Repository Exists
+## Built for Every Major AI Coding Tool
 
-Out of **1,170+ local skills** available, most are unrelated to e-commerce and software delivery. This repository curates the **66 highest-impact skills** across **6 core departments**, organized so any teammate can install only what their role needs—or the full agency stack—in seconds.
+Every skill in this repository follows the open **`SKILL.md` Agent Skills standard**, so the exact same pack works across your team regardless of which AI coding assistant each person uses:
 
-### Recommendation Tiers
-- **Essential** — Used on almost every project; highest day-to-day leverage.
-- **High-Impact** — Strongly recommended for quality, speed, conversion, and polish.
-- **Specialized** — Used for targeted workflows (Lenis/GSAP motion, 3D WebGL, competitor cloning, programmatic SEO, SMS/popups).
+| AI Tool / LLM | Target Flag | Install Path |
+| :--- | :--- | :--- |
+| **Claude Code** | `--target claude` | `~/.claude/skills` |
+| **OpenAI Codex** | `--target codex` | `~/.codex/skills` |
+| **Cursor** | `--target cursor` | `~/.cursor/skills` |
+| **Antigravity / Gemini** | `--target antigravity` *(default)* | `~/.gemini/config/skills` |
+| **OpenCode** | `--target opencode` | `~/.config/opencode/skills` |
+| **Universal (`agents`)** | `--target agents` | `~/.agents/skills` |
+| **All Major LLMs at Once** | `--target all` | Installs into all 6 directories above |
+| **Project-Local (Any LLM)** | `--path ./.agents/skills` | Scopes skills to a single repo |
 
 ---
 
@@ -31,26 +37,36 @@ git clone https://github.com/noir-and-blanco/ai-skill.git
 cd ai-skill
 chmod +x install.sh
 
-# Install everything (recommended for full-stack builders)
-./install.sh --symlink
+# Install all 77 skills for ALL major LLMs (Claude, Codex, Cursor, Antigravity, OpenCode)
+./install.sh --target all --symlink
+
+# Or install for a specific LLM + role:
+./install.sh --target claude --shopify --symlink
+./install.sh --target cursor --design --symlink
 ```
 
 ### Role-Based Presets
 
-Install only what a specific team member needs:
-
-| Role / Department | Command | What Gets Installed |
+| Role / Department | Preset Flag | What Gets Installed |
 | :--- | :--- | :--- |
-| **Full Agency Stack** | `./install.sh --all --symlink` | All **66** skills across all 6 departments |
-| **Shopify Developer** | `./install.sh --shopify --symlink` | Shopify & Liquid stack + `gstack`, debugging, verification, GitHub |
-| **UI/UX, Brand & Motion** | `./install.sh --design --symlink` | Design systems, Hallmark, UI/UX Pro Max, Lenis, GSAP & Three.js |
-| **Motion & 3D Specialist** | `./install.sh --motion --symlink` | `cinematic-gsap-lenis-motion-system`, GSAP suite, Scroll & Three.js |
-| **SEO Specialist** | `./install.sh --seo --symlink` | Technical SEO, AI Search (GEO), programmatic SEO & Schema |
-| **Performance Marketer** | `./install.sh --marketing --symlink` | Paid ads, CRO, A/B testing, GA4/attribution, copy, email/SMS, reverse-engineering + SEO |
-| **Software / QA Engineer** | `./install.sh --dev --symlink` | `gstack`, planning, TDD, debugging, browser QA, web-perf & code review |
-| **Reverse Eng. & Cloning** | `./install.sh --clone --symlink` | `reverse-engineer-*` + full 11-skill `replica-*` pipeline |
+| **Full Agency Stack** | `--all` *(default)* | All **77** skills across all 7 departments |
+| **Shopify Developer** | `--shopify` | Shopify & Liquid stack + `gstack`, debugging, verification, GitHub |
+| **UI/UX, Brand & Motion** | `--design` | Design systems, Hallmark, UI/UX Pro Max, Lenis, GSAP & Three.js |
+| **Motion & 3D Specialist** | `--motion` | `cinematic-gsap-lenis-motion-system`, GSAP suite, Scroll & Three.js |
+| **SEO Specialist** | `--seo` | Technical SEO, AI Search (GEO), programmatic SEO & Schema |
+| **Performance Marketer** | `--marketing` | Paid ads, CRO, A/B testing, GA4/attribution, copy, email/SMS, reverse-engineering + SEO |
+| **Software / QA Engineer** | `--dev` | `gstack`, planning, TDD, debugging, browser QA, web-perf & code review |
+| **Reverse Eng. & Cloning** | `--clone` | `reverse-engineer-*` + full 11-skill `replica-*` pipeline |
+| **App & Storefront Security** | `--security` | OWASP API, XSS, OAuth2, JWT, CORS, BOLA/IDOR, secrets & CI/CD hardening |
 
-> **Tip:** Using `--symlink` links each skill folder directly to your cloned repo so teammates get updates anytime with `git pull`. Restart Antigravity (or start a new session) after installing.
+> **Tip:** Using `--symlink` links each skill folder directly to your cloned repo so teammates get updates anytime with `git pull`. Restart your AI coding tool (or start a new session) after installing.
+
+---
+
+## Recommendation Tiers
+- **Essential** — Used on almost every project; highest day-to-day leverage.
+- **High-Impact** — Strongly recommended for quality, speed, conversion, security, and polish.
+- **Specialized** — Used for targeted workflows (Lenis/GSAP motion, 3D WebGL, competitor cloning, programmatic SEO, SMS/popups).
 
 ---
 
@@ -65,8 +81,8 @@ Install only what a specific team member needs:
 | `liquid-theme-standards` | **High-Impact** | Enforces BEM naming, design tokens, CSS custom properties, Web Components, defensive CSS, and progressive enhancement inside Shopify themes. |
 | `liquid-theme-a11y` | **High-Impact** | Implements **WCAG 2.2** accessibility for e-commerce components: product cards, carousels, cart drawers, price displays, filters, forms, and modals. |
 | `shopify-theme-optimization` | **High-Impact** | Speeds up Shopify storefronts: Core Web Vitals, Liquid render efficiency, responsive image loading, and mobile UX. |
-| `shopify-liquid` | *Legacy Alias* | Deprecated alias superseded by `shopify` (kept for backward compatibility with older prompts). |
-| `shopify-use-shopify-cli` | *Legacy Alias* | Deprecated alias superseded by `shopify` (kept for backward compatibility with older prompts). |
+| `shopify-liquid` | *Legacy Alias* | Deprecated alias superseded by `shopify` (kept for backward compatibility). |
+| `shopify-use-shopify-cli` | *Legacy Alias* | Deprecated alias superseded by `shopify` (kept for backward compatibility). |
 
 ---
 
@@ -169,6 +185,24 @@ Install only what a specific team member needs:
 
 ---
 
+### 7. Application, API & Storefront Security (`11 skills`)
+
+| Skill | Tier | What It Does & Best Use Case |
+| :--- | :--- | :--- |
+| `testing-api-security-with-owasp-top-10` | **Essential** | Audits custom Shopify app backends, webhooks, and REST/GraphQL APIs against OWASP API Top 10 risks. |
+| `testing-api-for-broken-object-level-authorization` | **Essential** | Prevents IDOR / BOLA flaws in multi-tenant apps (ensuring Store A can never read or modify Store B's data). |
+| `testing-for-broken-access-control` | **High-Impact** | Verifies role, tenant, and admin permission boundaries across routes and endpoints. |
+| `testing-api-authentication-weaknesses` | **High-Impact** | Audits API auth, HMAC webhook verification, and session handling. |
+| `testing-oauth2-implementation-flaws` | **High-Impact** | Secures Shopify OAuth app install flows, `state` checks, and redirect URI validation. |
+| `testing-jwt-token-security` | **High-Impact** | Audits App Bridge session tokens and JWT signing/expiration/algorithm verification. |
+| `testing-for-xss-vulnerabilities` | **Essential** | Detects and prevents XSS in Liquid templates, storefront JS, metafield outputs, and app embeds. |
+| `testing-cors-misconfiguration` | **High-Impact** | Audits CORS headers on app proxies and storefront APIs to block unauthorized cross-origin access. |
+| `testing-for-sensitive-data-exposure` | **High-Impact** | Prevents API key, token, and customer PII leakage in client bundles, logs, or responses. |
+| `implementing-secrets-scanning-in-ci-cd` | **Essential** | Integrates `gitleaks` / `trufflehog` secret scanning into CI/CD before code is merged. |
+| `securing-github-actions-workflows` | **High-Impact** | Hardens GitHub Actions workflows against token leakage, injection, and supply-chain risks. |
+
+---
+
 ## End-to-End Agency Workflow
 
 ```text
@@ -177,7 +211,8 @@ Install only what a specific team member needs:
 3. Build Storefront  → shopify + shopify-liquid-themes + liquid-theme-standards + liquid-theme-a11y
 4. SEO & Tracking    → seo-audit + ai-seo + schema + conversion-tracking + analytics
 5. Growth & Launch   → ads + ad-creative + cro + ab-testing + emails + web-perf
-6. QA & Ship         → gstack + browser-qa + systematic-debugging + verification-before-completion + github
+6. Security & QA     → testing-api-security-with-owasp-top-10 + testing-for-xss-vulnerabilities + browser-qa
+7. Verify & Ship     → gstack + systematic-debugging + verification-before-completion + github
 ```
 
 ---
@@ -192,7 +227,7 @@ Install only what a specific team member needs:
   brew install shopify-cli   # macOS
   # or: npm install -g @shopify/cli
   ```
-- **Antigravity**
+- Any supported AI coding tool (**Claude Code**, **OpenAI Codex**, **Cursor**, **Antigravity**, or **OpenCode**)
 
 ### 2. Scoped Shopify Partner Access (Important)
 1. Invite each developer as a **Team member** in **Shopify Partner Dashboard → Settings → Team** (never share the Partner Owner login).
@@ -201,7 +236,7 @@ Install only what a specific team member needs:
    ```bash
    shopify theme list --store <assigned-store.myshopify.com>
    ```
-4. Antigravity automatically inherits only that developer's scoped Shopify Partner permissions.
+4. Your AI coding tool automatically inherits only that developer's scoped Shopify Partner permissions.
 
 ### 3. Production Guardrails
 - Always pass `--store <store-domain.myshopify.com>` explicitly in CLI commands.
@@ -213,8 +248,8 @@ Install only what a specific team member needs:
 
 ```text
 ai-skill/
-├── README.md        # Agency skill directory, presets & onboarding guide
-├── install.sh       # Preset-aware installer (--all, --shopify, --design, --motion, --seo, --marketing, --dev, --clone)
+├── README.md        # Universal skill directory, LLM targets & onboarding guide
+├── install.sh       # Multi-LLM, preset-aware installer (--target, --all, --shopify, --design, --motion, --seo, --marketing, --dev, --clone, --security)
 ├── .gitignore
-└── skills/          # 66 curated skill folders
+└── skills/          # 77 curated SKILL.md folders
 ```
