@@ -16,27 +16,28 @@ SHOPIFY_SKILLS=(
 
 DESIGN_SKILLS=(
   hallmark ui-ux-pro-max frontend-design design-taste-frontend
-  landing-page-design responsive-design animate-ui
+  landing-page-design responsive-design animate-ui vercel-react-view-transitions
 )
 
 MOTION_SKILLS=(
-  cinematic-gsap-lenis-motion-system scroll-experience threejs-skills
+  cinematic-gsap-lenis-motion-system scroll-experience threejs-skills threejs-react-three-fiber
   gsap-core gsap-scrolltrigger gsap-timeline gsap-plugins gsap-utils
   gsap-frameworks gsap-react gsap-performance
 )
 
 SEO_SKILLS=(
-  seo-audit ai-seo programmatic-seo schema
+  seo-audit ai-seo programmatic-seo schema structured-data-audit
 )
 
 MARKETING_SKILLS=(
   ads ad-creative cro ab-testing analytics attribution conversion-tracking
-  copywriting copy-editing emails sms popups reverse-engineer-marketing
+  copywriting copy-editing emails react-email sms popups reverse-engineer-marketing
 )
 
 DEV_SKILLS=(
   gstack brainstorming writing-plans executing-plans systematic-debugging
-  test-driven-development browser-qa web-perf verification-before-completion
+  test-driven-development browser-qa playwriter web-perf verification-before-completion
+  vercel-react-best-practices vercel-composition-patterns supabase ai-sdk
   requesting-code-review receiving-code-review github
 )
 
@@ -66,7 +67,7 @@ usage() {
 Usage: ./install.sh [OPTIONS]
 
 Presets (choose one, default: --all):
-  --all         Install all 77 curated skills (default)
+  --all         Install all 86 curated skills (default)
   --shopify     Install Shopify & E-Commerce skills + core Dev workflow
   --design      Install UI/UX, Brand & Motion Design skills
   --motion      Install Lenis, GSAP & Three.js 3D motion skills
