@@ -4,35 +4,117 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SOURCE_DIR="${SCRIPT_DIR}/skills"
 TARGET_DIR="${HOME}/.gemini/config/skills"
-MODE="copy"
 
-if [[ "${1:-}" == "--symlink" ]]; then
-  MODE="symlink"
-elif [[ "${1:-}" == "--help" || "${1:-}" == "-h" ]]; then
-  echo "Usage: ./install.sh [--symlink]"
-  echo "  Default: copies all skill folders into ~/.gemini/config/skills/"
-  echo "  --symlink: symlinks each skill folder (easy updates via git pull)"
-  exit 0
-fi
+MODE="copy"
+PRESET="all"
+
+SHOPIFY_SKILLS=(
+  shopify shopify-liquid-themes liquid-theme-standards liquid-theme-a11y
+  shopify-theme-optimization shopify-liquid shopify-use-shopify-cli
+)
+
+DESIGN_SKILLS=(
+  hallmark ui-ux-pro-max frontend-design design-taste-frontend
+  landing-page-design responsive-design gsap-core gsap-scrolltrigger gsap-performance
+)
+
+SEO_SKILLS=(
+  seo-audit ai-seo programmatic-seo schema
+)
+
+MARKETING_SKILLS=(
+  ads ad-creative cro ab-testing analytics attribution conversion-tracking
+  copywriting copy-editing emails sms popups
+)
+
+DEV_SKILLS=(
+  brainstorming writing-plans executing-plans systematic-debugging
+  test-driven-development browser-qa web-perf verification-before-completion
+  requesting-code-review receiving-code-review github
+)
+
+usage() {
+  cat <<'EOF'
+Usage: ./install.sh [OPTIONS]
+
+Presets (choose one, default: --all):
+  --all         Install all 43 curated skills (default)
+  --shopify     Install Shopify & E-Commerce skills + core Dev workflow
+  --design      Install UI/UX, Brand & Motion Design skills
+  --seo         Install SEO & AI Search skills
+  --marketing   Install Performance Marketing, CRO & Analytics skills
+  --dev         Install Development, QA & Performance skills
+
+Options:
+  --symlink     Symlink skill folders instead of copying (easy `git pull` updates)
+  -h, --help    Show this help message
+EOF
+}
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --symlink) MODE="symlink" ;;
+    --all) PRESET="all" ;;
+    --shopify) PRESET="shopify" ;;
+    --design) PRESET="design" ;;
+    --seo) PRESET="seo" ;;
+    --marketing) PRESET="marketing" ;;
+    --dev) PRESET="dev" ;;
+    -h|--help) usage; exit 0 ;;
+    *)
+      echo "Unknown option: $1" >&2
+      usage
+      exit 1
+      ;;
+  esac
+  shift
+done
+
+SELECTED_SKILLS=()
+case "${PRESET}" in
+  all)
+    for d in "${SOURCE_DIR}"/*; do
+      [[ -d "$d" ]] && SELECTED_SKILLS+=("$(basename "$d")")
+    done
+    ;;
+  shopify)
+    SELECTED_SKILLS=("${SHOPIFY_SKILLS[@]}" systematic-debugging verification-before-completion github)
+    ;;
+  design)
+    SELECTED_SKILLS=("${DESIGN_SKILLS[@]}")
+    ;;
+  seo)
+    SELECTED_SKILLS=("${SEO_SKILLS[@]}")
+    ;;
+  marketing)
+    SELECTED_SKILLS=("${MARKETING_SKILLS[@]}" "${SEO_SKILLS[@]}")
+    ;;
+  dev)
+    SELECTED_SKILLS=("${DEV_SKILLS[@]}")
+    ;;
+esac
 
 mkdir -p "${TARGET_DIR}"
 
 count=0
-for skill_path in "${SOURCE_DIR}"/*; do
-  [[ -d "${skill_path}" ]] || continue
-  skill_name="$(basename "${skill_path}")"
-  dest="${TARGET_DIR}/${skill_name}"
+for skill_name in "${SELECTED_SKILLS[@]}"; do
+  skill_path="${SOURCE_DIR}/${skill_name}"
+  if [[ ! -d "${skill_path}" ]]; then
+    echo "Skipping missing skill: ${skill_name}" >&2
+    continue
+  fi
 
+  dest="${TARGET_DIR}/${skill_name}"
   rm -rf "${dest}"
   if [[ "${MODE}" == "symlink" ]]; then
     ln -s "${skill_path}" "${dest}"
   else
     cp -R "${skill_path}" "${dest}"
   fi
-  echo "Installed (${MODE}): ${skill_name}"
+  echo "  ✓ ${skill_name} (${MODE})"
   count=$((count + 1))
 done
 
 echo ""
-echo "Done! Installed ${count} skills into ${TARGET_DIR}."
-echo "Restart Antigravity (or start a new session) to load the skills."
+echo "Installed ${count} skills (preset: ${PRESET}) into ${TARGET_DIR}."
+echo "Restart Antigravity or start a new session to load the updated skills."
