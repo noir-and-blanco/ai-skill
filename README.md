@@ -12,9 +12,21 @@
 
 ---
 
+## Prerequisites
+
+Install these on each developer's machine before running the skill installer:
+
+| Tool | macOS | Windows | Linux |
+| :--- | :--- | :--- | :--- |
+| **Node.js & npm** | `brew install node` | `winget install OpenJS.NodeJS.LTS` | `curl -fsSL https://deb.nodesource.com/setup_lts.x \| sudo -E bash - && sudo apt-get install -y nodejs` |
+| **Git** | `xcode-select --install` | `winget install Git.Git` | `sudo apt-get install -y git` |
+| **Shopify CLI** *(for store/theme/app work)* | `brew install shopify-cli` | `npm install -g @shopify/cli` | `npm install -g @shopify/cli` |
+
+---
+
 ## Quick Install
 
-Works across **macOS, Linux, and Windows** and follows the open **`SKILL.md`** standard for **Claude Code, Codex, Cursor, Antigravity, and OpenCode**.
+Works across **macOS, Linux, and Windows** using the open **`SKILL.md`** standard for **Claude Code, Codex, Cursor, Antigravity, and OpenCode**.
 
 **Universal (Any OS via `npx skills`):**
 ```bash
@@ -33,14 +45,16 @@ git clone https://github.com/noir-and-blanco/ai-skill.git; cd ai-skill
 .\install.ps1 -Target all
 ```
 
+> **After installing:** Restart your AI coding tool (or start a new session) so it loads the new skills. With `--symlink`, teammates can run `git pull` anytime to get new skills.
+
 ---
 
 ## Departments & Role Presets
 
-Install everything with `--all`, or pick a single department preset (`--<preset>` on macOS/Linux, `-Preset <preset>` on Windows).  
-See **[CATALOG.md](./CATALOG.md)** for the full 86-skill breakdown.
+Install everything with `--all` (default), or pick a single department (`--<preset>` on macOS/Linux, `-Preset <preset>` on Windows).  
+See **[CATALOG.md](./CATALOG.md)** for the full 86-skill directory.
 
-| Department | Count | Preset | Highlights |
+| Department | Count | Preset | Key Skills |
 | :--- | :---: | :--- | :--- |
 | **[Shopify & E-Commerce](./CATALOG.md#1-shopify--e-commerce-7)** | 7 | `shopify` | `shopify`, `shopify-liquid-themes`, `liquid-theme-a11y`, `shopify-theme-optimization` |
 | **[UI/UX, Brand & Motion](./CATALOG.md#2-uiux-brand--motion-design-20)** | 20 | `design` / `motion` | `hallmark`, `ui-ux-pro-max`, `cinematic-gsap-lenis-motion-system`, `gsap-*`, `threejs-*` |
@@ -70,8 +84,11 @@ Pass `--target <name>` (macOS/Linux) or `-Target <name>` (Windows):
 
 ---
 
-## Shopify Team Security
+## Shopify Team Onboarding & Security
 
-* **Never share a Partner Owner login** — invite each developer as a **Team member** in **Shopify Partner Dashboard → Settings → Team** with only the stores/apps they need.
-* **Authenticate per developer** — each teammate signs into `shopify` CLI with their own Partner Team account (`shopify theme list --store <store>.myshopify.com`).
-* **Protect live stores** — always pass `--store` explicitly and push to an unpublished theme (`shopify theme push --unpublished`) or dev store first.
+1. **Invite as Team Member (Never Share Owner Login):** Add each developer in **Shopify Partner Dashboard → Settings → Team** with only the development stores, apps, or collaborator stores they need.
+2. **Authenticate per Developer:** Each teammate logs into Shopify CLI with **their own Partner Team account** so CLI/AI access is automatically scoped to their permissions:
+   ```bash
+   shopify theme list --store <assigned-store.myshopify.com>
+   ```
+3. **Protect Live Stores:** Always pass `--store <store-domain.myshopify.com>` explicitly and push theme edits to an unpublished/staging theme (`shopify theme push --unpublished`) or a development store before publishing live.
