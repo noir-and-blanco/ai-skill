@@ -55,8 +55,8 @@ On the developer's machine, install:
 Clone this repository and run the installer:
 
 ```bash
-git clone <your-repo-url>
-cd shopify-antigravity-skills
+git clone https://github.com/noir-and-blanco/ai-skill.git
+cd ai-skill
 chmod +x install.sh
 
 # Copy skills into ~/.gemini/config/skills/
