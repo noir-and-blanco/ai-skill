@@ -23,12 +23,12 @@
   <text x="152" y="72" text-anchor="middle" fill="#E4E4E7" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="1.2">NOIR &amp; BLANCO</text>
 
   <text x="64" y="138" fill="#FFFFFF" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="48" font-weight="800" letter-spacing="-1">AI Engineering &amp; Ops Standard</text>
-  <text x="64" y="178" fill="#A1A1AA" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="400">77 curated skills (19-skill Core Pack default) for Claude Code, Codex, Cursor, Antigravity &amp; OpenCode.</text>
+  <text x="64" y="178" fill="#A1A1AA" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="400">80 curated skills (22-skill Core Pack default) for Claude Code, Codex, Cursor, Antigravity &amp; OpenCode.</text>
 
   <!-- Department Pills -->
   <g font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">
     <rect x="64" y="218" width="136" height="32" rx="8" fill="#95BF47" fill-opacity="0.16" stroke="#95BF47" stroke-opacity="0.45"/>
-    <text x="132" y="239" text-anchor="middle" fill="#BEF264">Shopify (6)</text>
+    <text x="132" y="239" text-anchor="middle" fill="#BEF264">Shopify (9)</text>
 
     <rect x="212" y="218" width="166" height="32" rx="8" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-opacity="0.4"/>
     <text x="295" y="239" text-anchor="middle" fill="#7DD3FC">Design &amp; Motion (19)</text>

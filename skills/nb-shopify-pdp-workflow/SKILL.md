@@ -1,28 +1,43 @@
 ---
 name: nb-shopify-pdp-workflow
-description: "Noir & Blanco proprietary Shopify Product Detail Page (PDP) engineering workflow. Use when building, redesigning, or auditing a Shopify OS 2.0 / Dawn PDP section, product form, variant selector, metafield block, or mobile sticky ATC."
+description: "Noir & Blanco proprietary Shopify Product Detail Page (PDP) engineering SOP. Use when building, redesigning, or auditing a Shopify OS 2.0 / Dawn PDP section, product form, variant selector, metafield block, sticky ATC, or cart drawer integration."
 ---
 
-# Noir & Blanco — Shopify PDP Engineering Standard
+# Noir & Blanco — Shopify PDP Engineering SOP
 
-Use this workflow whenever building or modifying a Shopify Product Detail Page (PDP).
+## 1. Existing Theme Inspection & Compatibility
+Before writing code:
+1. Confirm target store (`--store <domain>.myshopify.com`) and work on an **unpublished theme** or dev store.
+2. Inspect `sections/main-product.liquid`, `snippets/product-variant-picker.liquid`, `snippets/buy-buttons.liquid`, `assets/product-form.js`, and `assets/cart-drawer.js`.
+3. Identify whether the theme uses Dawn's `PubSub` (`PUB_SUB_EVENTS.variantChange`, `PUB_SUB_EVENTS.cartUpdate`) or custom section rendering.
 
-## 1. Discovery & Store Safety
-- Confirm target store domain (`--store <domain>.myshopify.com`) and work on an **unpublished/staging theme** (`shopify theme push --unpublished`) or development store.
-- Inspect existing `sections/main-product.liquid`, `assets/product-form.js`, and `assets/global.js` before writing new markup.
+## 2. OS 2.0 Architecture & Conventions
+- Use `noir-` prefixes on all custom sections, snippets, CSS classes, and custom elements (e.g., `noir-pdp-*`).
+- Keep the PDP editable via `{% schema %}` blocks (`title`, `price`, `variant_picker`, `quantity_selector`, `buy_buttons`, `description`, `collapsible_tab`, `custom_liquid`, `@app`).
+- **Do not replace Dawn's native product form or variant selector.** Hook into existing `variant-selects` and `product-form` events.
 
-## 2. Architecture & Liquid Rules
-- Build as an **Online Store 2.0** section with `{% schema %}` blocks (`title`, `price`, `variant_picker`, `quantity_selector`, `buy_buttons`, `description`, `custom_liquid`, `@app`).
-- **Preserve native variant selection**: Never break `variant-selects` / `product-form` custom elements or `selected_or_first_available_variant` state.
-- **Metafields & Metaobjects**: Guard every metafield read (`{% if product.metafields.custom.care_guide != blank %}`) so missing values never render empty wrappers.
-- **Zero-JS by default**: Prefer CSS (`details`/`summary`, `:checked`, CSS Grid) over custom JS; only add scoped Web Components when state requires it.
+## 3. Product Form & Variant Edge Cases
+Verify all of the following states:
+- Single-variant products (no selector rendered, form still submits `current_variant.id`).
+- Multi-option variants (Color + Size) with unavailable/sold-out combinations.
+- Pre-selected variant via `?variant=<id>` URL parameter.
+- Selling plans / subscription widgets (`@app` blocks) preserving `selling_plan` input inside `product-form`.
+- Dynamic checkout buttons (`{{ form | payment_button }}`) and gift-card recipient fields.
 
-## 3. Performance, A11y & Responsive QA
-- **LCP image**: Render the primary product image with `fetchpriority="high"` and explicit `width`/`height`; lazy-load secondary gallery images.
-- **WCAG 2.2**: Ensure variant swatches have visible focus rings, `<fieldset>`/`<legend>` grouping, `aria-live="polite"` price/availability updates, and accessible labels.
-- **Responsive check**: Verify 375px (mobile), 768px (tablet), and 1440px (desktop) with no horizontal overflow or sticky-ATC overlap.
+## 4. Metafields, Metaobjects & App Blocks
+- Guard every metafield/metaobject read (`{% if product.metafields.custom.care_guide != blank %}`) so empty values never render blank containers or broken spacing.
+- Support `{% render 'noir-...' %}` snippets cleanly and include `{% case block.type %} {% when '@app' %} {% render block %}` so third-party apps (reviews, subscriptions, upsells) work anywhere in the block order.
 
-## 4. Verification Gate
-Before marking complete:
+## 5. Sticky Add-to-Cart & Cart Drawer Sync
+- **Sticky ATC (`<noir-sticky-atc>`):** Sync selected variant title, price, image, and availability with `PUB_SUB_EVENTS.variantChange`; trigger the main `product-form` submit or mirror its `id` + `quantity` submission.
+- **Cart Drawer:** Ensure ATC submissions pass `sections` (`cart-drawer`, `cart-icon-bubble`) and call `cartDrawer.renderContents(response)` so the drawer opens and updates without a page reload.
+
+## 6. Mobile Interactions, A11y & Performance
+- **LCP:** Primary product image uses `fetchpriority="high"`, explicit `width`/`height`, and responsive `sizes`; secondary gallery images use `loading="lazy"`.
+- **WCAG 2.2:** `<fieldset>`/`<legend>` on variant options, visible `:focus-visible` rings, `aria-live="polite"` on price/stock updates, and 44x44px minimum touch targets on mobile.
+- **Mobile QA:** Check sticky ATC does not overlap footer/chat widgets or block variant/ATC buttons at `375px`.
+
+## 7. Final QA Evidence & Handover
 1. Run `shopify theme check` with zero errors on modified files.
-2. Verify variant switching, add-to-cart, and sold-out state in a real browser (`shopify theme dev`).
+2. Verify in browser (`shopify theme dev`) across `375px`, `768px`, and `1440px`: variant switch, sold-out state, metafield rendering, sticky ATC, and cart drawer update.
+3. Provide preview URL, list of modified files, and any required metafield/metaobject definitions.

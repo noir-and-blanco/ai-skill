@@ -1,14 +1,17 @@
-# Full Skill Catalog (77 Skills)
+# Full Skill Catalog (80 Skills)
 
 > **Source of truth:** [skills.manifest.json](./skills.manifest.json) · **Licenses & sources:** [ATTRIBUTION.md](./ATTRIBUTION.md)
 
 ---
 
-## 1. Shopify & E-Commerce (6)
+## 1. Shopify & E-Commerce (9)
 
 | Skill | Tier | Purpose |
 | :--- | :--- | :--- |
-| `nb-shopify-pdp-workflow` | **Essential** | **Noir & Blanco proprietary SOP:** OS 2.0/Dawn PDP engineering, variant preservation, metafields, LCP, a11y, and responsive QA. |
+| `nb-core-standard` | **Essential** | **Noir & Blanco Core Intelligence:** `noir-` naming conventions, OS 2.0/Dawn preservation, workflow orchestration, and delivery rules. |
+| `nb-shopify-pdp-workflow` | **Essential** | **Noir & Blanco proprietary SOP:** OS 2.0/Dawn PDP engineering, variant edge cases, metafields, sticky ATC, cart drawer, and QA. |
+| `nb-figma-to-dawn` | **Essential** | **Noir & Blanco proprietary SOP:** Figma-to-Dawn tokens, editable OS 2.0 sections/blocks, `image_tag`, and responsive parity QA. |
+| `nb-launch-readiness` | **Essential** | **Noir & Blanco proprietary SOP:** Storefront QA (375/768/1440px), LCP/a11y/SEO/tracking checks, and client handover. |
 | `shopify` | **Essential** | Official unified Shopify AI Toolkit: Admin/Storefront GraphQL, Liquid, Hydrogen, Functions, Polaris extensions, Flow, metafields, and Shopify CLI. |
 | `shopify-liquid-themes` | **Essential** | Generates `.liquid` sections, blocks, and snippets with valid `{% schema %}` JSON, `LiquidDoc`, translation keys, and scoped CSS/JS. |
 | `liquid-theme-a11y` | **Essential** | Implements **WCAG 2.2** accessibility for product cards, carousels, cart drawers, price displays, filters, forms, and modals. |

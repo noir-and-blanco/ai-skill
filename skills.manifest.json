@@ -1,8 +1,11 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "default_preset": "essential",
   "presets": {
     "shopify": [
+      "nb-launch-readiness",
+      "nb-figma-to-dawn",
+      "nb-core-standard",
       "nb-shopify-pdp-workflow",
       "shopify",
       "shopify-liquid-themes",
@@ -99,462 +102,720 @@
       "department": "marketing",
       "tier": "standard",
       "source": "coreyhaines31/marketingskills",
+      "sourceUrl": "https://github.com/coreyhaines31/marketingskills.git",
+      "commit": "2bf95edb4ebd",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "ad-creative": {
       "department": "marketing",
       "tier": "standard",
       "source": "coreyhaines31/marketingskills",
+      "sourceUrl": "https://github.com/coreyhaines31/marketingskills.git",
+      "commit": "2bf95edb4ebd",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "ads": {
       "department": "marketing",
       "tier": "standard",
       "source": "coreyhaines31/marketingskills",
+      "sourceUrl": "https://github.com/coreyhaines31/marketingskills.git",
+      "commit": "2bf95edb4ebd",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "ai-sdk": {
       "department": "dev",
       "tier": "standard",
       "source": "vercel/ai",
+      "sourceUrl": "https://github.com/vercel/ai.git",
+      "commit": "52a423fb060f",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "ai-seo": {
       "department": "seo",
       "tier": "standard",
       "source": "coreyhaines31/marketingskills",
+      "sourceUrl": "https://github.com/coreyhaines31/marketingskills.git",
+      "commit": "2bf95edb4ebd",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "analytics": {
       "department": "marketing",
       "tier": "standard",
       "source": "coreyhaines31/marketingskills",
+      "sourceUrl": "https://github.com/coreyhaines31/marketingskills.git",
+      "commit": "2bf95edb4ebd",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "animate-ui": {
       "department": "design",
       "tier": "standard",
       "source": "imskyleen/animate-ui",
+      "sourceUrl": "https://github.com/imskyleen/animate-ui.git",
+      "commit": "9873c628afdc",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "attribution": {
       "department": "marketing",
       "tier": "standard",
       "source": "coreyhaines31/marketingskills",
+      "sourceUrl": "https://github.com/coreyhaines31/marketingskills.git",
+      "commit": "2bf95edb4ebd",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "brainstorming": {
       "department": "dev",
       "tier": "essential",
       "source": "obra/superpowers",
+      "sourceUrl": "https://github.com/obra/superpowers.git",
+      "commit": "22f0b463e7a5",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "browser-qa": {
       "department": "dev",
       "tier": "standard",
       "source": "affaan-m/ECC",
+      "sourceUrl": "https://github.com/affaan-m/ECC.git",
+      "commit": "4adeee6732a1",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "cinematic-gsap-lenis-motion-system": {
       "department": "motion",
       "tier": "standard",
       "source": "MengTo/Skills",
+      "sourceUrl": "https://github.com/MengTo/Skills.git",
+      "commit": "05043c3b37d2",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "conversion-tracking": {
       "department": "marketing",
       "tier": "essential",
       "source": "coreyhaines31/marketingskills",
+      "sourceUrl": "https://github.com/coreyhaines31/marketingskills.git",
+      "commit": "2bf95edb4ebd",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "copy-editing": {
       "department": "marketing",
       "tier": "standard",
       "source": "coreyhaines31/marketingskills",
+      "sourceUrl": "https://github.com/coreyhaines31/marketingskills.git",
+      "commit": "2bf95edb4ebd",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "copywriting": {
       "department": "marketing",
       "tier": "standard",
       "source": "coreyhaines31/marketingskills",
+      "sourceUrl": "https://github.com/coreyhaines31/marketingskills.git",
+      "commit": "2bf95edb4ebd",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "cro": {
       "department": "marketing",
       "tier": "essential",
       "source": "coreyhaines31/marketingskills",
+      "sourceUrl": "https://github.com/coreyhaines31/marketingskills.git",
+      "commit": "2bf95edb4ebd",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "design-taste-frontend": {
       "department": "design",
       "tier": "standard",
       "source": "Leonxlnx/taste-skill",
+      "sourceUrl": "https://github.com/Leonxlnx/taste-skill.git",
+      "commit": "952435f63ace",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "emails": {
       "department": "marketing",
       "tier": "standard",
       "source": "coreyhaines31/marketingskills",
+      "sourceUrl": "https://github.com/coreyhaines31/marketingskills.git",
+      "commit": "2bf95edb4ebd",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "executing-plans": {
       "department": "dev",
       "tier": "standard",
       "source": "obra/superpowers",
+      "sourceUrl": "https://github.com/obra/superpowers.git",
+      "commit": "22f0b463e7a5",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "find-skills": {
       "department": "dev",
       "tier": "essential",
       "source": "vercel-labs/skills",
+      "sourceUrl": "https://github.com/vercel-labs/skills.git",
+      "commit": "57217cf86ba3",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "frontend-design": {
       "department": "design",
       "tier": "standard",
       "source": "anthropics/skills",
-      "license": "Upstream repo license"
+      "sourceUrl": "https://github.com/anthropics/skills.git",
+      "commit": "e4bb5d960d87",
+      "modified": false,
+      "license": "Apache-2.0 (see LICENSE)"
     },
     "github": {
       "department": "dev",
       "tier": "standard",
       "source": "volcengine/OpenViking",
+      "sourceUrl": "https://github.com/volcengine/OpenViking.git",
+      "commit": "9373af06a91d",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "gsap-core": {
       "department": "motion",
       "tier": "standard",
-      "source": "local-curated",
-      "license": "Upstream repo license"
+      "source": "greensock/gsap-skills",
+      "sourceUrl": "https://github.com/greensock/gsap-skills",
+      "commit": "unpinned",
+      "modified": false,
+      "license": "See skill LICENSE / GSAP"
     },
     "gsap-frameworks": {
       "department": "motion",
       "tier": "standard",
-      "source": "local-curated",
-      "license": "Upstream repo license"
+      "source": "greensock/gsap-skills",
+      "sourceUrl": "https://github.com/greensock/gsap-skills",
+      "commit": "unpinned",
+      "modified": false,
+      "license": "See skill LICENSE / GSAP"
     },
     "gsap-performance": {
       "department": "motion",
       "tier": "standard",
-      "source": "local-curated",
-      "license": "Upstream repo license"
+      "source": "greensock/gsap-skills",
+      "sourceUrl": "https://github.com/greensock/gsap-skills",
+      "commit": "unpinned",
+      "modified": false,
+      "license": "See skill LICENSE / GSAP"
     },
     "gsap-plugins": {
       "department": "motion",
       "tier": "standard",
-      "source": "local-curated",
-      "license": "Upstream repo license"
+      "source": "greensock/gsap-skills",
+      "sourceUrl": "https://github.com/greensock/gsap-skills",
+      "commit": "unpinned",
+      "modified": false,
+      "license": "See skill LICENSE / GSAP"
     },
     "gsap-react": {
       "department": "motion",
       "tier": "standard",
-      "source": "local-curated",
-      "license": "Upstream repo license"
+      "source": "greensock/gsap-skills",
+      "sourceUrl": "https://github.com/greensock/gsap-skills",
+      "commit": "unpinned",
+      "modified": false,
+      "license": "See skill LICENSE / GSAP"
     },
     "gsap-scrolltrigger": {
       "department": "motion",
       "tier": "standard",
-      "source": "local-curated",
-      "license": "Upstream repo license"
+      "source": "greensock/gsap-skills",
+      "sourceUrl": "https://github.com/greensock/gsap-skills",
+      "commit": "unpinned",
+      "modified": false,
+      "license": "See skill LICENSE / GSAP"
     },
     "gsap-timeline": {
       "department": "motion",
       "tier": "standard",
-      "source": "local-curated",
-      "license": "Upstream repo license"
+      "source": "greensock/gsap-skills",
+      "sourceUrl": "https://github.com/greensock/gsap-skills",
+      "commit": "unpinned",
+      "modified": false,
+      "license": "See skill LICENSE / GSAP"
     },
     "gsap-utils": {
       "department": "motion",
       "tier": "standard",
-      "source": "local-curated",
-      "license": "Upstream repo license"
+      "source": "greensock/gsap-skills",
+      "sourceUrl": "https://github.com/greensock/gsap-skills",
+      "commit": "unpinned",
+      "modified": false,
+      "license": "See skill LICENSE / GSAP"
     },
     "gstack": {
       "department": "dev",
       "tier": "essential",
       "source": "garrytan/gstack",
-      "license": "See skill LICENSE"
+      "sourceUrl": "https://github.com/garrytan/gstack.git",
+      "commit": "4394a02363d6",
+      "modified": false,
+      "license": "MIT (see LICENSE)"
     },
     "hallmark": {
       "department": "design",
       "tier": "essential",
       "source": "Nutlope/hallmark",
-      "license": "See skill LICENSE"
+      "sourceUrl": "https://github.com/Nutlope/hallmark.git",
+      "commit": "04977e15f3df",
+      "modified": false,
+      "license": "MIT (see LICENSE)"
     },
     "implementing-api-rate-limiting-and-throttling": {
       "department": "security",
       "tier": "standard",
       "source": "mukul975/Anthropic-Cybersecurity-Skills",
-      "license": "See skill LICENSE"
+      "sourceUrl": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills.git",
+      "commit": "54a798831d22",
+      "modified": false,
+      "license": "Apache-2.0 (see LICENSE)"
     },
     "implementing-secrets-scanning-in-ci-cd": {
       "department": "security",
       "tier": "essential",
       "source": "mukul975/Anthropic-Cybersecurity-Skills",
-      "license": "See skill LICENSE"
+      "sourceUrl": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills.git",
+      "commit": "54a798831d22",
+      "modified": false,
+      "license": "Apache-2.0 (see LICENSE)"
     },
     "landing-page-design": {
       "department": "design",
       "tier": "standard",
       "source": "local-curated",
+      "sourceUrl": "https://skills.sh/",
+      "commit": "unpinned",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "liquid-theme-a11y": {
       "department": "shopify",
       "tier": "essential",
       "source": "benjaminsehl/liquid-skills",
+      "sourceUrl": "https://github.com/benjaminsehl/liquid-skills.git",
+      "commit": "483f969bed62",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "liquid-theme-standards": {
       "department": "shopify",
       "tier": "standard",
       "source": "benjaminsehl/liquid-skills",
+      "sourceUrl": "https://github.com/benjaminsehl/liquid-skills.git",
+      "commit": "483f969bed62",
+      "modified": false,
       "license": "Upstream repo license"
+    },
+    "nb-core-standard": {
+      "department": "shopify",
+      "tier": "essential",
+      "source": "noir-and-blanco/ai-skill",
+      "sourceUrl": "https://github.com/noir-and-blanco/ai-skill",
+      "commit": "internal",
+      "modified": false,
+      "license": "Proprietary \u2014 Noir & Blanco (Internal use only)"
+    },
+    "nb-figma-to-dawn": {
+      "department": "shopify",
+      "tier": "essential",
+      "source": "noir-and-blanco/ai-skill",
+      "sourceUrl": "https://github.com/noir-and-blanco/ai-skill",
+      "commit": "internal",
+      "modified": false,
+      "license": "Proprietary \u2014 Noir & Blanco (Internal use only)"
+    },
+    "nb-launch-readiness": {
+      "department": "shopify",
+      "tier": "essential",
+      "source": "noir-and-blanco/ai-skill",
+      "sourceUrl": "https://github.com/noir-and-blanco/ai-skill",
+      "commit": "internal",
+      "modified": false,
+      "license": "Proprietary \u2014 Noir & Blanco (Internal use only)"
     },
     "nb-shopify-pdp-workflow": {
       "department": "shopify",
       "tier": "essential",
-      "source": "noir-and-blanco/ai-skill (Proprietary)",
-      "license": "Proprietary (Noir & Blanco)"
+      "source": "noir-and-blanco/ai-skill",
+      "sourceUrl": "https://github.com/noir-and-blanco/ai-skill",
+      "commit": "internal",
+      "modified": false,
+      "license": "Proprietary \u2014 Noir & Blanco (Internal use only)"
     },
     "performing-security-headers-audit": {
       "department": "security",
       "tier": "essential",
       "source": "mukul975/Anthropic-Cybersecurity-Skills",
-      "license": "See skill LICENSE"
+      "sourceUrl": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills.git",
+      "commit": "54a798831d22",
+      "modified": false,
+      "license": "Apache-2.0 (see LICENSE)"
     },
     "playwriter": {
       "department": "dev",
       "tier": "standard",
       "source": "remorses/playwriter",
+      "sourceUrl": "https://github.com/remorses/playwriter.git",
+      "commit": "c79904459577",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "popups": {
       "department": "marketing",
       "tier": "standard",
       "source": "coreyhaines31/marketingskills",
+      "sourceUrl": "https://github.com/coreyhaines31/marketingskills.git",
+      "commit": "2bf95edb4ebd",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "programmatic-seo": {
       "department": "seo",
       "tier": "standard",
       "source": "coreyhaines31/marketingskills",
+      "sourceUrl": "https://github.com/coreyhaines31/marketingskills.git",
+      "commit": "2bf95edb4ebd",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "react-email": {
       "department": "marketing",
       "tier": "standard",
       "source": "resend/react-email",
+      "sourceUrl": "https://github.com/resend/react-email.git",
+      "commit": "02cbb444c3a8",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "receiving-code-review": {
       "department": "dev",
       "tier": "standard",
       "source": "obra/superpowers",
+      "sourceUrl": "https://github.com/obra/superpowers.git",
+      "commit": "22f0b463e7a5",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "requesting-code-review": {
       "department": "dev",
       "tier": "standard",
       "source": "obra/superpowers",
+      "sourceUrl": "https://github.com/obra/superpowers.git",
+      "commit": "22f0b463e7a5",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "reverse-engineer-anything": {
       "department": "dev",
       "tier": "standard",
       "source": "local-curated",
+      "sourceUrl": "https://skills.sh/",
+      "commit": "unpinned",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "reverse-engineer-marketing": {
       "department": "marketing",
       "tier": "standard",
       "source": "coreyhaines31/marketingskills",
+      "sourceUrl": "https://github.com/coreyhaines31/marketingskills.git",
+      "commit": "2bf95edb4ebd",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "schema": {
       "department": "seo",
       "tier": "standard",
       "source": "coreyhaines31/marketingskills",
+      "sourceUrl": "https://github.com/coreyhaines31/marketingskills.git",
+      "commit": "2bf95edb4ebd",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "scroll-experience": {
       "department": "motion",
       "tier": "standard",
-      "source": "local-curated",
+      "source": "MengTo/Skills (or local curated)",
+      "sourceUrl": "https://skills.sh/",
+      "commit": "unpinned",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "securing-github-actions-workflows": {
       "department": "security",
       "tier": "standard",
       "source": "mukul975/Anthropic-Cybersecurity-Skills",
-      "license": "See skill LICENSE"
+      "sourceUrl": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills.git",
+      "commit": "54a798831d22",
+      "modified": false,
+      "license": "Apache-2.0 (see LICENSE)"
     },
     "securing-serverless-functions": {
       "department": "security",
       "tier": "standard",
       "source": "mukul975/Anthropic-Cybersecurity-Skills",
-      "license": "See skill LICENSE"
+      "sourceUrl": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills.git",
+      "commit": "54a798831d22",
+      "modified": false,
+      "license": "Apache-2.0 (see LICENSE)"
     },
     "seo-audit": {
       "department": "seo",
       "tier": "essential",
       "source": "coreyhaines31/marketingskills",
+      "sourceUrl": "https://github.com/coreyhaines31/marketingskills.git",
+      "commit": "2bf95edb4ebd",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "shopify": {
       "department": "shopify",
       "tier": "essential",
       "source": "Shopify/Shopify-AI-Toolkit",
+      "sourceUrl": "https://github.com/Shopify/Shopify-AI-Toolkit.git",
+      "commit": "0388268a6105",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "shopify-liquid-themes": {
       "department": "shopify",
       "tier": "essential",
       "source": "benjaminsehl/liquid-skills",
+      "sourceUrl": "https://github.com/benjaminsehl/liquid-skills.git",
+      "commit": "483f969bed62",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "shopify-theme-optimization": {
       "department": "shopify",
       "tier": "standard",
       "source": "nexscope-ai/eCommerce-Skills",
+      "sourceUrl": "https://github.com/nexscope-ai/eCommerce-Skills.git",
+      "commit": "c5ba892a1cc3",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "sms": {
       "department": "marketing",
       "tier": "standard",
       "source": "coreyhaines31/marketingskills",
+      "sourceUrl": "https://github.com/coreyhaines31/marketingskills.git",
+      "commit": "2bf95edb4ebd",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "structured-data-audit": {
       "department": "seo",
       "tier": "standard",
       "source": "squirrelscan/skills",
+      "sourceUrl": "https://github.com/squirrelscan/skills.git",
+      "commit": "b0a6a596009d",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "supabase": {
       "department": "dev",
       "tier": "standard",
       "source": "supabase/agent-skills",
+      "sourceUrl": "https://github.com/supabase/agent-skills.git",
+      "commit": "c9be0e931b79",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "systematic-debugging": {
       "department": "dev",
       "tier": "essential",
       "source": "obra/superpowers",
+      "sourceUrl": "https://github.com/obra/superpowers.git",
+      "commit": "22f0b463e7a5",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "test-driven-development": {
       "department": "dev",
       "tier": "standard",
       "source": "obra/superpowers",
+      "sourceUrl": "https://github.com/obra/superpowers.git",
+      "commit": "22f0b463e7a5",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "testing-api-authentication-weaknesses": {
       "department": "security",
       "tier": "standard",
       "source": "mukul975/Anthropic-Cybersecurity-Skills",
-      "license": "See skill LICENSE"
+      "sourceUrl": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills.git",
+      "commit": "54a798831d22",
+      "modified": false,
+      "license": "Apache-2.0 (see LICENSE)"
     },
     "testing-api-for-broken-object-level-authorization": {
       "department": "security",
       "tier": "standard",
       "source": "mukul975/Anthropic-Cybersecurity-Skills",
-      "license": "See skill LICENSE"
+      "sourceUrl": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills.git",
+      "commit": "54a798831d22",
+      "modified": false,
+      "license": "Apache-2.0 (see LICENSE)"
     },
     "testing-api-security-with-owasp-top-10": {
       "department": "security",
       "tier": "essential",
       "source": "mukul975/Anthropic-Cybersecurity-Skills",
-      "license": "See skill LICENSE"
+      "sourceUrl": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills.git",
+      "commit": "54a798831d22",
+      "modified": false,
+      "license": "Apache-2.0 (see LICENSE)"
     },
     "testing-cors-misconfiguration": {
       "department": "security",
       "tier": "standard",
       "source": "mukul975/Anthropic-Cybersecurity-Skills",
-      "license": "See skill LICENSE"
+      "sourceUrl": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills.git",
+      "commit": "54a798831d22",
+      "modified": false,
+      "license": "Apache-2.0 (see LICENSE)"
     },
     "testing-for-broken-access-control": {
       "department": "security",
       "tier": "standard",
       "source": "mukul975/Anthropic-Cybersecurity-Skills",
-      "license": "See skill LICENSE"
+      "sourceUrl": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills.git",
+      "commit": "54a798831d22",
+      "modified": false,
+      "license": "Apache-2.0 (see LICENSE)"
     },
     "testing-for-sensitive-data-exposure": {
       "department": "security",
       "tier": "standard",
       "source": "mukul975/Anthropic-Cybersecurity-Skills",
-      "license": "See skill LICENSE"
+      "sourceUrl": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills.git",
+      "commit": "54a798831d22",
+      "modified": false,
+      "license": "Apache-2.0 (see LICENSE)"
     },
     "testing-for-xss-vulnerabilities": {
       "department": "security",
       "tier": "essential",
       "source": "mukul975/Anthropic-Cybersecurity-Skills",
-      "license": "See skill LICENSE"
+      "sourceUrl": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills.git",
+      "commit": "54a798831d22",
+      "modified": false,
+      "license": "Apache-2.0 (see LICENSE)"
     },
     "testing-jwt-token-security": {
       "department": "security",
       "tier": "standard",
       "source": "mukul975/Anthropic-Cybersecurity-Skills",
-      "license": "See skill LICENSE"
+      "sourceUrl": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills.git",
+      "commit": "54a798831d22",
+      "modified": false,
+      "license": "Apache-2.0 (see LICENSE)"
     },
     "testing-oauth2-implementation-flaws": {
       "department": "security",
       "tier": "standard",
       "source": "mukul975/Anthropic-Cybersecurity-Skills",
-      "license": "See skill LICENSE"
+      "sourceUrl": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills.git",
+      "commit": "54a798831d22",
+      "modified": false,
+      "license": "Apache-2.0 (see LICENSE)"
     },
     "threejs-react-three-fiber": {
       "department": "motion",
       "tier": "standard",
       "source": "CloudAI-X/threejs-skills",
+      "sourceUrl": "https://github.com/CloudAI-X/threejs-skills.git",
+      "commit": "0e181866f095",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "threejs-skills": {
       "department": "motion",
       "tier": "standard",
-      "source": "local-curated",
-      "license": "Upstream repo license"
+      "source": "CloudAI-X/threejs-skills",
+      "sourceUrl": "https://github.com/CloudAI-X/threejs-skills",
+      "commit": "unpinned",
+      "modified": false,
+      "license": "MIT"
     },
     "ui-ux-pro-max": {
       "department": "design",
       "tier": "essential",
-      "source": "local-curated",
-      "license": "Upstream repo license"
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "commit": "unpinned",
+      "modified": false,
+      "license": "MIT"
     },
     "vercel-composition-patterns": {
       "department": "dev",
       "tier": "standard",
       "source": "vercel-labs/agent-skills",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
+      "commit": "5a37a6329fba",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "vercel-react-best-practices": {
       "department": "dev",
       "tier": "standard",
       "source": "vercel-labs/agent-skills",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
+      "commit": "5a37a6329fba",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "vercel-react-view-transitions": {
       "department": "design",
       "tier": "standard",
       "source": "vercel-labs/agent-skills",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
+      "commit": "5a37a6329fba",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "verification-before-completion": {
       "department": "dev",
       "tier": "essential",
       "source": "obra/superpowers",
+      "sourceUrl": "https://github.com/obra/superpowers.git",
+      "commit": "22f0b463e7a5",
+      "modified": false,
       "license": "Upstream repo license"
     },
     "web-perf": {
       "department": "dev",
       "tier": "essential",
-      "source": "local-curated",
-      "license": "Upstream repo license"
+      "source": "google/chrome-devtools-mcp (or local skill)",
+      "sourceUrl": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "commit": "unpinned",
+      "modified": false,
+      "license": "Apache-2.0"
     },
     "writing-plans": {
       "department": "dev",
       "tier": "standard",
       "source": "obra/superpowers",
+      "sourceUrl": "https://github.com/obra/superpowers.git",
+      "commit": "22f0b463e7a5",
+      "modified": false,
       "license": "Upstream repo license"
     }
   }

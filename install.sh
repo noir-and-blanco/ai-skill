@@ -19,8 +19,8 @@ usage() {
 Usage: ./install.sh [OPTIONS]
 
 Presets (combinable! Default: --essential):
-  --essential   Install 19 core high-leverage skills across all departments (default)
-  --all         Install all 78 curated skills
+  --essential   Install core Essential skills across all departments (default)
+  --all         Install all curated skills from skills.manifest.json
   --shopify     Shopify & E-Commerce skills (includes nb-shopify-pdp-workflow)
   --design      UI/UX & Brand Design skills
   --motion      Lenis, GSAP & Three.js 3D motion skills

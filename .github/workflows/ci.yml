@@ -1,0 +1,82 @@
+name: Repository & Cross-OS Installer CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  unix-ci:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run repo validation suite
+        run: |
+          chmod +x install.sh tests/validate-repo.sh
+          ./tests/validate-repo.sh
+
+      - name: Test install.sh (default essential, combined presets, backup, symlink, uninstall)
+        run: |
+          TARGET="/tmp/nb-ci-skills"
+          rm -rf "$TARGET"
+
+          # 1. Default essential install
+          ./install.sh --path "$TARGET"
+          test -f "$TARGET/nb-shopify-pdp-workflow/SKILL.md"
+
+          # 2. Backup on overwrite of customized skill
+          echo "custom" > "$TARGET/nb-shopify-pdp-workflow/CUSTOM.txt"
+          ./install.sh --shopify --seo --path "$TARGET"
+          ls -d "$TARGET/.backups"/nb-shopify-pdp-workflow-* >/dev/null
+          test -f "$TARGET/seo-audit/SKILL.md"
+
+          # 3. Symlink mode
+          ./install.sh --shopify --symlink --path "$TARGET"
+          test -L "$TARGET/nb-shopify-pdp-workflow"
+
+          # 4. Uninstall
+          ./install.sh --shopify --seo --uninstall --path "$TARGET"
+          test ! -e "$TARGET/nb-shopify-pdp-workflow"
+          test ! -e "$TARGET/seo-audit"
+
+  windows-ci:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate PowerShell syntax and run install.ps1 tests
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+
+          # 1. Syntax check
+          $tokens = $null; $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path ".\install.ps1"), [ref]$tokens, [ref]$errors) | Out-Null
+          if ($errors.Count -gt 0) { throw "PowerShell parse errors: $($errors | Out-String)" }
+
+          # 2. List & DryRun
+          .\install.ps1 -List | Out-Null
+          .\install.ps1 -Preset shopify,seo -CustomPath "$env:TEMP\nb-ci-dry" -DryRun
+          if (Test-Path "$env:TEMP\nb-ci-dry\nb-shopify-pdp-workflow") { throw "DryRun wrote files!" }
+
+          # 3. Default essential install
+          $Target = "$env:TEMP\nb-ci-win"
+          if (Test-Path $Target) { Remove-Item -Recurse -Force $Target }
+          .\install.ps1 -CustomPath $Target
+          if (-not (Test-Path "$Target\nb-shopify-pdp-workflow\SKILL.md")) { throw "Default install failed" }
+
+          # 4. Combined presets + backup on overwrite
+          "custom" | Out-File "$Target\nb-shopify-pdp-workflow\CUSTOM.txt"
+          .\install.ps1 -Preset shopify,seo -CustomPath $Target
+          if (-not (Get-ChildItem "$Target\.backups\nb-shopify-pdp-workflow-*")) { throw "Backup not created" }
+          if (-not (Test-Path "$Target\seo-audit\SKILL.md")) { throw "Combined preset failed" }
+
+          # 5. Uninstall
+          .\install.ps1 -Preset shopify,seo -Uninstall -CustomPath $Target
+          if (Test-Path "$Target\nb-shopify-pdp-workflow") { throw "Uninstall failed" }
+          if (Test-Path "$Target\seo-audit") { throw "Uninstall failed for seo-audit" }

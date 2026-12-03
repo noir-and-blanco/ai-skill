@@ -4,8 +4,8 @@
 
 <br />
 
-[![Skills](https://img.shields.io/badge/Skills-77_Curated-111111?style=for-the-badge)](./CATALOG.md)
-[![Core](https://img.shields.io/badge/Default_Pack-19_Essential-0A66C2?style=for-the-badge)](#quick-install)
+[![Skills](https://img.shields.io/badge/Skills-80_Curated-111111?style=for-the-badge)](./CATALOG.md)
+[![Core](https://img.shields.io/badge/Default_Pack-22_Essential-0A66C2?style=for-the-badge)](#quick-install)
 [![OS](https://img.shields.io/badge/OS-macOS_%7C_Linux_%7C_Windows-6E40C9?style=for-the-badge)](#prerequisites)
 
 </div>
@@ -24,13 +24,13 @@
 
 ## Quick Install
 
-By default, `install.sh` and `install.ps1` install the **19-skill Core Pack (`--essential`)** to avoid context bloat, automatically **back up** any existing custom skills into `.backups/`, and support **combinable presets** (`--shopify --seo`), `--dry-run`, `--list`, and `--uninstall`.
+**Recommended (22-Skill Core Pack default):** Use `install.sh` (macOS/Linux) or `install.ps1` (Windows). Both default to `--essential` (22 core skills) to prevent context bloat, automatically back up existing custom skills into `.backups/`, and support combinable presets (`--shopify --seo`), `--dry-run`, `--list`, and `--uninstall`.
 
 **macOS / Linux (`install.sh`):**
 ```bash
 git clone https://github.com/noir-and-blanco/ai-skill.git && cd ai-skill && chmod +x install.sh
 
-# Default: 19 Essential skills -> ~/.agents/skills
+# Default: 22 Essential skills -> ~/.agents/skills
 ./install.sh --symlink
 
 # Combine role presets for any LLM:
@@ -45,7 +45,8 @@ git clone https://github.com/noir-and-blanco/ai-skill.git; cd ai-skill
 .\install.ps1 -Preset shopify,seo -Target claude
 ```
 
-**Universal (`npx skills` — installs full repo across all OSes):**
+**Alternative — Full 80-Skill Install (`npx skills`):**
+> **Note:** `npx skills add` installs the **entire 80-skill repository** (it does not filter by the 22-skill Core Pack). Use `install.sh` / `install.ps1` above if you want role-based presets.
 ```bash
 npx skills add noir-and-blanco/ai-skill -g -y
 ```
@@ -56,11 +57,11 @@ npx skills add noir-and-blanco/ai-skill -g -y
 
 ## Departments & Role Presets
 
-All presets are driven by a single manifest ([skills.manifest.json](./skills.manifest.json)). See **[CATALOG.md](./CATALOG.md)** for all 77 skills and **[ATTRIBUTION.md](./ATTRIBUTION.md)** for upstream sources and licenses.
+All presets are driven by a single manifest ([skills.manifest.json](./skills.manifest.json)). See **[CATALOG.md](./CATALOG.md)** for all 80 skills and **[ATTRIBUTION.md](./ATTRIBUTION.md)** for upstream sources, commit hashes, and licenses.
 
 | Department | Count | Preset | Highlights |
 | :--- | :---: | :--- | :--- |
-| **[Shopify & E-Commerce](./CATALOG.md#1-shopify--e-commerce-6)** | 6 | `shopify` | `nb-shopify-pdp-workflow` *(Noir & Blanco SOP)*, `shopify`, `shopify-liquid-themes`, `liquid-theme-a11y` |
+| **[Shopify & E-Commerce](./CATALOG.md#1-shopify--e-commerce-9)** | 9 | `shopify` | `nb-core-standard`, `nb-shopify-pdp-workflow`, `nb-figma-to-dawn`, `nb-launch-readiness`, `shopify` |
 | **[UI/UX & Brand Design](./CATALOG.md#2-uiux--brand-design-7)** | 7 | `design` | `hallmark`, `ui-ux-pro-max`, `frontend-design`, `landing-page-design`, `design-taste-frontend` |
 | **[Motion & 3D](./CATALOG.md#3-motion--3d-12)** | 12 | `motion` | `cinematic-gsap-lenis-motion-system`, `gsap-core`, `gsap-scrolltrigger`, `threejs-skills` |
 | **[SEO & AI Search](./CATALOG.md#4-seo--ai-search-5)** | 5 | `seo` | `seo-audit`, `ai-seo`, `schema`, `structured-data-audit`, `programmatic-seo` |
