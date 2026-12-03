@@ -1,4 +1,4 @@
-# Full Skill Catalog (86 Skills)
+# Full Skill Catalog (90 Skills)
 
 > **Tiers:** **Essential** (core daily driver) · **High-Impact** (quality, speed & conversion) · **Specialized** (targeted workflows)
 
@@ -78,10 +78,11 @@
 
 ---
 
-## 5. Development, Headless & QA (17)
+## 5. Development, Headless & QA (18)
 
 | Skill | Tier | Purpose |
 | :--- | :--- | :--- |
+| `find-skills` | **Essential** | Official Vercel Skills CLI helper (`npx skills find` / `npx skills add`) to discover and install any new skill from [skills.sh](https://www.skills.sh/) on demand. |
 | `gstack` | **Essential** | Smart workflow router across planning, review, QA, shipping, docs, security, and design. |
 | `vercel-react-best-practices` | **Essential** | React & Next.js performance, bundle optimization, and rendering patterns (great for Hydrogen & custom apps). |
 | `vercel-composition-patterns` | **Essential** | Scalable React component composition and state architecture. |
@@ -121,10 +122,13 @@
 
 ---
 
-## 7. Application, API & Storefront Security (11)
+## 7. Application, API & Storefront Security (14)
 
 | Skill | Tier | Purpose |
 | :--- | :--- | :--- |
+| `performing-security-headers-audit` | **Essential** | Audits **CSP**, `HSTS`, `X-Frame-Options` (critical for embedded Shopify apps), and cookie security flags. |
+| `securing-serverless-functions` | **High-Impact** | Hardens Vercel, Cloudflare Workers, and Supabase Edge Functions used by headless storefronts and app backends. |
+| `implementing-api-rate-limiting-and-throttling` | **High-Impact** | Protects public app APIs and webhooks from abuse, scraping, and DoS. |
 | `testing-api-security-with-owasp-top-10` | **Essential** | Audits custom app backends, webhooks, and REST/GraphQL APIs against OWASP API Top 10 risks. |
 | `testing-api-for-broken-object-level-authorization` | **Essential** | Prevents IDOR / BOLA flaws in multi-tenant apps (ensuring Store A cannot access Store B's data). |
 | `testing-for-xss-vulnerabilities` | **Essential** | Detects and prevents XSS in Liquid templates, storefront JS, and app embeds. |

@@ -4,7 +4,7 @@
 
 <br />
 
-[![Skills](https://img.shields.io/badge/Skills-86_Curated-111111?style=for-the-badge)](./CATALOG.md)
+[![Skills](https://img.shields.io/badge/Skills-90_Curated-111111?style=for-the-badge)](./CATALOG.md)
 [![OS](https://img.shields.io/badge/OS-macOS_%7C_Linux_%7C_Windows-6E40C9?style=for-the-badge)](#quick-install)
 [![LLMs](https://img.shields.io/badge/LLMs-Claude_%7C_Codex_%7C_Cursor_%7C_Antigravity_%7C_OpenCode-0A66C2?style=for-the-badge)](#supported-llms)
 
@@ -52,7 +52,7 @@ git clone https://github.com/noir-and-blanco/ai-skill.git; cd ai-skill
 ## Departments & Role Presets
 
 Install everything with `--all` (default), or pick a single department (`--<preset>` on macOS/Linux, `-Preset <preset>` on Windows).  
-See **[CATALOG.md](./CATALOG.md)** for the full 86-skill directory.
+See **[CATALOG.md](./CATALOG.md)** for the full 90-skill directory.
 
 | Department | Count | Preset | Key Skills |
 | :--- | :---: | :--- | :--- |
@@ -60,9 +60,11 @@ See **[CATALOG.md](./CATALOG.md)** for the full 86-skill directory.
 | **[UI/UX, Brand & Motion](./CATALOG.md#2-uiux-brand--motion-design-20)** | 20 | `design` / `motion` | `hallmark`, `ui-ux-pro-max`, `cinematic-gsap-lenis-motion-system`, `gsap-*`, `threejs-*` |
 | **[SEO & AI Search](./CATALOG.md#3-seo--ai-search-5)** | 5 | `seo` | `seo-audit`, `ai-seo`, `schema`, `structured-data-audit`, `programmatic-seo` |
 | **[Marketing, CRO & Analytics](./CATALOG.md#4-performance-marketing-cro--analytics-14)** | 14 | `marketing` | `ads`, `ad-creative`, `cro`, `ab-testing`, `conversion-tracking`, `emails`, `react-email` |
-| **[Dev, Headless & QA](./CATALOG.md#5-development-headless--qa-17)** | 17 | `dev` | `gstack`, `vercel-react-best-practices`, `supabase`, `ai-sdk`, `playwriter`, `web-perf` |
+| **[Dev, Headless & QA](./CATALOG.md#5-development-headless--qa-18)** | 18 | `dev` | `find-skills`, `gstack`, `vercel-react-best-practices`, `supabase`, `ai-sdk`, `playwriter` |
 | **[Reverse Eng. & Cloning](./CATALOG.md#6-reverse-engineering--replica-cloning-12)** | 12 | `clone` | `reverse-engineer-anything`, `replica-recon` → `replica-launch` |
-| **[App & Storefront Security](./CATALOG.md#7-application-api--storefront-security-11)** | 11 | `security` | `testing-api-security-with-owasp-top-10`, `testing-for-xss-vulnerabilities`, `implementing-secrets-scanning-in-ci-cd` |
+| **[App & Storefront Security](./CATALOG.md#7-application-api--storefront-security-14)** | 14 | `security` | `performing-security-headers-audit`, `testing-for-xss-vulnerabilities`, `implementing-secrets-scanning-in-ci-cd` |
+
+> **Need more skills on demand?** This pack includes **`find-skills`** ([skills.sh/vercel-labs/skills/find-skills](https://www.skills.sh/vercel-labs/skills/find-skills))—just ask your AI tool to *"find a skill for X"* or run `npx skills find <topic>` and `npx skills add <owner/repo@skill> -g -y` to install any new skill from [skills.sh](https://www.skills.sh/).
 
 ---
 

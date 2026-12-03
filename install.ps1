@@ -45,7 +45,7 @@ $MarketingSkills = @(
 )
 
 $DevSkills = @(
-  "gstack", "brainstorming", "writing-plans", "executing-plans", "systematic-debugging",
+  "find-skills", "gstack", "brainstorming", "writing-plans", "executing-plans", "systematic-debugging",
   "test-driven-development", "browser-qa", "playwriter", "web-perf", "verification-before-completion",
   "vercel-react-best-practices", "vercel-composition-patterns", "supabase", "ai-sdk",
   "requesting-code-review", "receiving-code-review", "github"
@@ -69,7 +69,10 @@ $SecuritySkills = @(
   "testing-jwt-token-security",
   "testing-for-sensitive-data-exposure",
   "implementing-secrets-scanning-in-ci-cd",
-  "securing-github-actions-workflows"
+  "securing-github-actions-workflows",
+  "performing-security-headers-audit",
+  "securing-serverless-functions",
+  "implementing-api-rate-limiting-and-throttling"
 )
 
 $SelectedSkills = switch ($Preset) {

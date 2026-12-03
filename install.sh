@@ -35,7 +35,7 @@ MARKETING_SKILLS=(
 )
 
 DEV_SKILLS=(
-  gstack brainstorming writing-plans executing-plans systematic-debugging
+  find-skills gstack brainstorming writing-plans executing-plans systematic-debugging
   test-driven-development browser-qa playwriter web-perf verification-before-completion
   vercel-react-best-practices vercel-composition-patterns supabase ai-sdk
   requesting-code-review receiving-code-review github
@@ -60,6 +60,9 @@ SECURITY_SKILLS=(
   testing-for-sensitive-data-exposure
   implementing-secrets-scanning-in-ci-cd
   securing-github-actions-workflows
+  performing-security-headers-audit
+  securing-serverless-functions
+  implementing-api-rate-limiting-and-throttling
 )
 
 usage() {
@@ -67,7 +70,7 @@ usage() {
 Usage: ./install.sh [OPTIONS]
 
 Presets (choose one, default: --all):
-  --all         Install all 86 curated skills (default)
+  --all         Install all 90 curated skills (default)
   --shopify     Install Shopify & E-Commerce skills + core Dev workflow
   --design      Install UI/UX, Brand & Motion Design skills
   --motion      Install Lenis, GSAP & Three.js 3D motion skills
