@@ -1,90 +1,53 @@
 ﻿<#
 .SYNOPSIS
   Noir & Blanco Universal AI Skills Installer for Windows (PowerShell).
+  Reads presets from skills.manifest.json, supports combinable presets, safe backups, DryRun, List, and Uninstall.
 .EXAMPLE
-  .\install.ps1 -Target all
-  .\install.ps1 -Target claude -Preset shopify
-  .\install.ps1 -CustomPath .\.agents\skills -Preset design
+  .\install.ps1
+  .\install.ps1 -Preset shopify,seo -Target claude
+  .\install.ps1 -Preset all -Target all -DryRun
 #>
 
 param(
-  [ValidateSet("all", "shopify", "design", "motion", "seo", "marketing", "dev", "clone", "security")]
-  [string]$Preset = "all",
+  [ValidateSet("essential", "all", "shopify", "design", "motion", "seo", "marketing", "dev", "security")]
+  [string[]]$Preset = @("essential"),
 
-  [ValidateSet("antigravity", "claude", "codex", "cursor", "opencode", "agents", "all")]
-  [string]$Target = "antigravity",
+  [ValidateSet("agents", "claude", "codex", "cursor", "antigravity", "opencode", "all")]
+  [string]$Target = "agents",
 
   [string]$CustomPath = "",
-  [switch]$Symlink
+  [switch]$Symlink,
+  [switch]$DryRun,
+  [switch]$List,
+  [switch]$Uninstall,
+  [switch]$NoBackup
 )
 
 $ErrorActionPreference = "Stop"
 $SourceDir = Join-Path $PSScriptRoot "skills"
+$ManifestPath = Join-Path $PSScriptRoot "skills.manifest.json"
+$Manifest = Get-Content $ManifestPath -Raw | ConvertFrom-Json
 
-$ShopifySkills = @(
-  "shopify", "shopify-liquid-themes", "liquid-theme-standards", "liquid-theme-a11y",
-  "shopify-theme-optimization", "shopify-liquid", "shopify-use-shopify-cli"
-)
+if ($List) {
+  $ess = $Manifest.skills.PSObject.Properties | Where-Object { $_.Value.tier -eq "essential" } | ForEach-Object { $_.Name }
+  Write-Host "essential ($($ess.Count)): $($ess -join ', ')`n"
+  foreach ($prop in $Manifest.presets.PSObject.Properties) {
+    Write-Host "$($prop.Name) ($($prop.Value.Count)): $($prop.Value -join ', ')`n"
+  }
+  exit 0
+}
 
-$DesignSkills = @(
-  "hallmark", "ui-ux-pro-max", "frontend-design", "design-taste-frontend",
-  "landing-page-design", "responsive-design", "animate-ui", "vercel-react-view-transitions"
-)
-
-$MotionSkills = @(
-  "cinematic-gsap-lenis-motion-system", "scroll-experience", "threejs-skills", "threejs-react-three-fiber",
-  "gsap-core", "gsap-scrolltrigger", "gsap-timeline", "gsap-plugins", "gsap-utils",
-  "gsap-frameworks", "gsap-react", "gsap-performance"
-)
-
-$SeoSkills = @("seo-audit", "ai-seo", "programmatic-seo", "schema", "structured-data-audit")
-
-$MarketingSkills = @(
-  "ads", "ad-creative", "cro", "ab-testing", "analytics", "attribution", "conversion-tracking",
-  "copywriting", "copy-editing", "emails", "react-email", "sms", "popups", "reverse-engineer-marketing"
-)
-
-$DevSkills = @(
-  "find-skills", "gstack", "brainstorming", "writing-plans", "executing-plans", "systematic-debugging",
-  "test-driven-development", "browser-qa", "playwriter", "web-perf", "verification-before-completion",
-  "vercel-react-best-practices", "vercel-composition-patterns", "supabase", "ai-sdk",
-  "requesting-code-review", "receiving-code-review", "github"
-)
-
-$CloneSkills = @(
-  "reverse-engineer-anything", "reverse-engineer-marketing",
-  "replica-recon", "replica-architect", "replica-brand", "replica-design",
-  "replica-build", "replica-backend", "replica-diff", "replica-test",
-  "replica-deploy", "replica-launch", "replica-entrepreneur"
-)
-
-$SecuritySkills = @(
-  "testing-api-security-with-owasp-top-10",
-  "testing-api-authentication-weaknesses",
-  "testing-api-for-broken-object-level-authorization",
-  "testing-for-broken-access-control",
-  "testing-for-xss-vulnerabilities",
-  "testing-cors-misconfiguration",
-  "testing-oauth2-implementation-flaws",
-  "testing-jwt-token-security",
-  "testing-for-sensitive-data-exposure",
-  "implementing-secrets-scanning-in-ci-cd",
-  "securing-github-actions-workflows",
-  "performing-security-headers-audit",
-  "securing-serverless-functions",
-  "implementing-api-rate-limiting-and-throttling"
-)
-
-$SelectedSkills = switch ($Preset) {
-  "all"       { Get-ChildItem -Path $SourceDir -Directory | Select-Object -ExpandProperty Name }
-  "shopify"   { $ShopifySkills + @("gstack", "systematic-debugging", "verification-before-completion", "github") }
-  "design"    { $DesignSkills + $MotionSkills }
-  "motion"    { $MotionSkills }
-  "seo"       { $SeoSkills }
-  "marketing" { $MarketingSkills + $SeoSkills }
-  "dev"       { $DevSkills }
-  "clone"     { $CloneSkills }
-  "security"  { $SecuritySkills }
+$SelectedSet = New-Object System.Collections.Generic.HashSet[string]
+$SelectedSkills = @()
+foreach ($p in $Preset) {
+  $items = switch ($p) {
+    "all"       { $Manifest.skills.PSObject.Properties.Name | Sort-Object }
+    "essential" { ($Manifest.skills.PSObject.Properties | Where-Object { $_.Value.tier -eq "essential" } | ForEach-Object { $_.Name }) | Sort-Object }
+    default     { $Manifest.presets.$p }
+  }
+  foreach ($s in $items) {
+    if ($SelectedSet.Add($s)) { $SelectedSkills += $s }
+  }
 }
 
 $HomeDir = $env:USERPROFILE
@@ -92,48 +55,77 @@ $TargetDirs = if ($CustomPath -ne "") {
   @($CustomPath)
 } else {
   switch ($Target) {
-    "antigravity" { @(Join-Path $HomeDir ".gemini\config\skills") }
+    "agents"      { @(Join-Path $HomeDir ".agents\skills") }
     "claude"      { @(Join-Path $HomeDir ".claude\skills") }
     "codex"       { @(Join-Path $HomeDir ".codex\skills") }
     "cursor"      { @(Join-Path $HomeDir ".cursor\skills") }
+    "antigravity" { @(Join-Path $HomeDir ".gemini\config\skills") }
     "opencode"    { @(Join-Path $HomeDir ".config\opencode\skills") }
-    "agents"      { @(Join-Path $HomeDir ".agents\skills") }
     "all"         {
       @(
-        (Join-Path $HomeDir ".gemini\config\skills"),
+        (Join-Path $HomeDir ".agents\skills"),
         (Join-Path $HomeDir ".claude\skills"),
         (Join-Path $HomeDir ".codex\skills"),
         (Join-Path $HomeDir ".cursor\skills"),
-        (Join-Path $HomeDir ".config\opencode\skills"),
-        (Join-Path $HomeDir ".agents\skills")
+        (Join-Path $HomeDir ".gemini\config\skills"),
+        (Join-Path $HomeDir ".config\opencode\skills")
       )
     }
   }
 }
 
+$Timestamp = Get-Date -Format "yyyyMMdd-HHmmss"
+
 foreach ($dir in $TargetDirs) {
-  New-Item -ItemType Directory -Force -Path $dir | Out-Null
-  $count = 0
+  if (-not $DryRun) { New-Item -ItemType Directory -Force -Path $dir | Out-Null }
+  $installed = 0; $backedUp = 0; $removed = 0
+
   foreach ($skill in $SelectedSkills) {
     $src = Join-Path $SourceDir $skill
-    if (-not (Test-Path $src)) {
-      Write-Warning "Skipping missing skill: $skill"
+    $dest = Join-Path $dir $skill
+
+    if ($Uninstall) {
+      if (Test-Path $dest) {
+        if ($DryRun) { Write-Host "  [dry-run] would remove $dest" }
+        else { Remove-Item -Recurse -Force $dest }
+        $removed++
+      }
       continue
     }
-    $dest = Join-Path $dir $skill
+
+    if (-not (Test-Path $src)) { Write-Warning "Skipping missing skill: $skill"; continue }
+
     if (Test-Path $dest) {
-      Remove-Item -Recurse -Force $dest
+      $item = Get-Item $dest -Force
+      if (-not $NoBackup -and -not ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+        $backupRoot = Join-Path $dir ".backups"
+        $backupDest = Join-Path $backupRoot "$skill-$Timestamp"
+        if ($DryRun) { Write-Host "  [dry-run] would backup $dest -> $backupDest" }
+        else {
+          New-Item -ItemType Directory -Force -Path $backupRoot | Out-Null
+          Move-Item -Path $dest -Destination $backupDest
+        }
+        $backedUp++
+      } elseif (-not $DryRun) {
+        Remove-Item -Recurse -Force $dest
+      }
     }
-    if ($Symlink) {
-      New-Item -ItemType SymbolicLink -Path $dest -Target $src | Out-Null
+
+    if ($DryRun) {
+      Write-Host "  [dry-run] would install $skill -> $dest"
     } else {
-      Copy-Item -Recurse -Force $src $dest
+      if ($Symlink) { New-Item -ItemType SymbolicLink -Path $dest -Target $src | Out-Null }
+      else { Copy-Item -Recurse -Force $src $dest }
     }
-    $count++
+    $installed++
   }
-  $modeLabel = if ($Symlink) { "symlink" } else { "copy" }
-  Write-Host "✓ Installed $count skills (preset: $Preset, mode: $modeLabel) -> $dir" -ForegroundColor Green
+
+  if ($Uninstall) {
+    Write-Host "✓ Uninstalled $removed skills from $dir (DryRun: $DryRun)" -ForegroundColor Yellow
+  } else {
+    $modeLabel = if ($Symlink) { "symlink" } else { "copy" }
+    Write-Host "✓ Installed $installed skills ($backedUp backed up) [presets: $($Preset -join ','), mode: $modeLabel, DryRun: $DryRun] -> $dir" -ForegroundColor Green
+  }
 }
 
-Write-Host ""
-Write-Host "Done! Restart your AI coding tool (or start a new session) to load the skills."
+Write-Host "`nDone! Restart your AI coding tool (or start a new session) to load changes."

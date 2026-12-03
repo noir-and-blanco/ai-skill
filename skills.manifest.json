@@ -1,0 +1,561 @@
+{
+  "version": "2.0.0",
+  "default_preset": "essential",
+  "presets": {
+    "shopify": [
+      "nb-shopify-pdp-workflow",
+      "shopify",
+      "shopify-liquid-themes",
+      "liquid-theme-standards",
+      "liquid-theme-a11y",
+      "shopify-theme-optimization"
+    ],
+    "design": [
+      "hallmark",
+      "ui-ux-pro-max",
+      "frontend-design",
+      "design-taste-frontend",
+      "landing-page-design",
+      "animate-ui",
+      "vercel-react-view-transitions"
+    ],
+    "motion": [
+      "cinematic-gsap-lenis-motion-system",
+      "scroll-experience",
+      "threejs-skills",
+      "threejs-react-three-fiber",
+      "gsap-core",
+      "gsap-scrolltrigger",
+      "gsap-timeline",
+      "gsap-plugins",
+      "gsap-utils",
+      "gsap-frameworks",
+      "gsap-react",
+      "gsap-performance"
+    ],
+    "seo": [
+      "seo-audit",
+      "ai-seo",
+      "schema",
+      "structured-data-audit",
+      "programmatic-seo"
+    ],
+    "marketing": [
+      "cro",
+      "ads",
+      "ad-creative",
+      "conversion-tracking",
+      "analytics",
+      "attribution",
+      "ab-testing",
+      "copywriting",
+      "copy-editing",
+      "emails",
+      "react-email",
+      "sms",
+      "popups",
+      "reverse-engineer-marketing"
+    ],
+    "dev": [
+      "find-skills",
+      "gstack",
+      "vercel-react-best-practices",
+      "vercel-composition-patterns",
+      "supabase",
+      "ai-sdk",
+      "brainstorming",
+      "writing-plans",
+      "executing-plans",
+      "systematic-debugging",
+      "web-perf",
+      "browser-qa",
+      "playwriter",
+      "verification-before-completion",
+      "test-driven-development",
+      "requesting-code-review",
+      "receiving-code-review",
+      "github",
+      "reverse-engineer-anything"
+    ],
+    "security": [
+      "performing-security-headers-audit",
+      "testing-api-security-with-owasp-top-10",
+      "testing-api-for-broken-object-level-authorization",
+      "testing-for-xss-vulnerabilities",
+      "implementing-secrets-scanning-in-ci-cd",
+      "testing-for-broken-access-control",
+      "testing-api-authentication-weaknesses",
+      "testing-oauth2-implementation-flaws",
+      "testing-jwt-token-security",
+      "testing-cors-misconfiguration",
+      "testing-for-sensitive-data-exposure",
+      "securing-github-actions-workflows",
+      "securing-serverless-functions",
+      "implementing-api-rate-limiting-and-throttling"
+    ]
+  },
+  "skills": {
+    "ab-testing": {
+      "department": "marketing",
+      "tier": "standard",
+      "source": "coreyhaines31/marketingskills",
+      "license": "Upstream repo license"
+    },
+    "ad-creative": {
+      "department": "marketing",
+      "tier": "standard",
+      "source": "coreyhaines31/marketingskills",
+      "license": "Upstream repo license"
+    },
+    "ads": {
+      "department": "marketing",
+      "tier": "standard",
+      "source": "coreyhaines31/marketingskills",
+      "license": "Upstream repo license"
+    },
+    "ai-sdk": {
+      "department": "dev",
+      "tier": "standard",
+      "source": "vercel/ai",
+      "license": "Upstream repo license"
+    },
+    "ai-seo": {
+      "department": "seo",
+      "tier": "standard",
+      "source": "coreyhaines31/marketingskills",
+      "license": "Upstream repo license"
+    },
+    "analytics": {
+      "department": "marketing",
+      "tier": "standard",
+      "source": "coreyhaines31/marketingskills",
+      "license": "Upstream repo license"
+    },
+    "animate-ui": {
+      "department": "design",
+      "tier": "standard",
+      "source": "imskyleen/animate-ui",
+      "license": "Upstream repo license"
+    },
+    "attribution": {
+      "department": "marketing",
+      "tier": "standard",
+      "source": "coreyhaines31/marketingskills",
+      "license": "Upstream repo license"
+    },
+    "brainstorming": {
+      "department": "dev",
+      "tier": "essential",
+      "source": "obra/superpowers",
+      "license": "Upstream repo license"
+    },
+    "browser-qa": {
+      "department": "dev",
+      "tier": "standard",
+      "source": "affaan-m/ECC",
+      "license": "Upstream repo license"
+    },
+    "cinematic-gsap-lenis-motion-system": {
+      "department": "motion",
+      "tier": "standard",
+      "source": "MengTo/Skills",
+      "license": "Upstream repo license"
+    },
+    "conversion-tracking": {
+      "department": "marketing",
+      "tier": "essential",
+      "source": "coreyhaines31/marketingskills",
+      "license": "Upstream repo license"
+    },
+    "copy-editing": {
+      "department": "marketing",
+      "tier": "standard",
+      "source": "coreyhaines31/marketingskills",
+      "license": "Upstream repo license"
+    },
+    "copywriting": {
+      "department": "marketing",
+      "tier": "standard",
+      "source": "coreyhaines31/marketingskills",
+      "license": "Upstream repo license"
+    },
+    "cro": {
+      "department": "marketing",
+      "tier": "essential",
+      "source": "coreyhaines31/marketingskills",
+      "license": "Upstream repo license"
+    },
+    "design-taste-frontend": {
+      "department": "design",
+      "tier": "standard",
+      "source": "Leonxlnx/taste-skill",
+      "license": "Upstream repo license"
+    },
+    "emails": {
+      "department": "marketing",
+      "tier": "standard",
+      "source": "coreyhaines31/marketingskills",
+      "license": "Upstream repo license"
+    },
+    "executing-plans": {
+      "department": "dev",
+      "tier": "standard",
+      "source": "obra/superpowers",
+      "license": "Upstream repo license"
+    },
+    "find-skills": {
+      "department": "dev",
+      "tier": "essential",
+      "source": "vercel-labs/skills",
+      "license": "Upstream repo license"
+    },
+    "frontend-design": {
+      "department": "design",
+      "tier": "standard",
+      "source": "anthropics/skills",
+      "license": "Upstream repo license"
+    },
+    "github": {
+      "department": "dev",
+      "tier": "standard",
+      "source": "volcengine/OpenViking",
+      "license": "Upstream repo license"
+    },
+    "gsap-core": {
+      "department": "motion",
+      "tier": "standard",
+      "source": "local-curated",
+      "license": "Upstream repo license"
+    },
+    "gsap-frameworks": {
+      "department": "motion",
+      "tier": "standard",
+      "source": "local-curated",
+      "license": "Upstream repo license"
+    },
+    "gsap-performance": {
+      "department": "motion",
+      "tier": "standard",
+      "source": "local-curated",
+      "license": "Upstream repo license"
+    },
+    "gsap-plugins": {
+      "department": "motion",
+      "tier": "standard",
+      "source": "local-curated",
+      "license": "Upstream repo license"
+    },
+    "gsap-react": {
+      "department": "motion",
+      "tier": "standard",
+      "source": "local-curated",
+      "license": "Upstream repo license"
+    },
+    "gsap-scrolltrigger": {
+      "department": "motion",
+      "tier": "standard",
+      "source": "local-curated",
+      "license": "Upstream repo license"
+    },
+    "gsap-timeline": {
+      "department": "motion",
+      "tier": "standard",
+      "source": "local-curated",
+      "license": "Upstream repo license"
+    },
+    "gsap-utils": {
+      "department": "motion",
+      "tier": "standard",
+      "source": "local-curated",
+      "license": "Upstream repo license"
+    },
+    "gstack": {
+      "department": "dev",
+      "tier": "essential",
+      "source": "garrytan/gstack",
+      "license": "See skill LICENSE"
+    },
+    "hallmark": {
+      "department": "design",
+      "tier": "essential",
+      "source": "Nutlope/hallmark",
+      "license": "See skill LICENSE"
+    },
+    "implementing-api-rate-limiting-and-throttling": {
+      "department": "security",
+      "tier": "standard",
+      "source": "mukul975/Anthropic-Cybersecurity-Skills",
+      "license": "See skill LICENSE"
+    },
+    "implementing-secrets-scanning-in-ci-cd": {
+      "department": "security",
+      "tier": "essential",
+      "source": "mukul975/Anthropic-Cybersecurity-Skills",
+      "license": "See skill LICENSE"
+    },
+    "landing-page-design": {
+      "department": "design",
+      "tier": "standard",
+      "source": "local-curated",
+      "license": "Upstream repo license"
+    },
+    "liquid-theme-a11y": {
+      "department": "shopify",
+      "tier": "essential",
+      "source": "benjaminsehl/liquid-skills",
+      "license": "Upstream repo license"
+    },
+    "liquid-theme-standards": {
+      "department": "shopify",
+      "tier": "standard",
+      "source": "benjaminsehl/liquid-skills",
+      "license": "Upstream repo license"
+    },
+    "nb-shopify-pdp-workflow": {
+      "department": "shopify",
+      "tier": "essential",
+      "source": "noir-and-blanco/ai-skill (Proprietary)",
+      "license": "Proprietary (Noir & Blanco)"
+    },
+    "performing-security-headers-audit": {
+      "department": "security",
+      "tier": "essential",
+      "source": "mukul975/Anthropic-Cybersecurity-Skills",
+      "license": "See skill LICENSE"
+    },
+    "playwriter": {
+      "department": "dev",
+      "tier": "standard",
+      "source": "remorses/playwriter",
+      "license": "Upstream repo license"
+    },
+    "popups": {
+      "department": "marketing",
+      "tier": "standard",
+      "source": "coreyhaines31/marketingskills",
+      "license": "Upstream repo license"
+    },
+    "programmatic-seo": {
+      "department": "seo",
+      "tier": "standard",
+      "source": "coreyhaines31/marketingskills",
+      "license": "Upstream repo license"
+    },
+    "react-email": {
+      "department": "marketing",
+      "tier": "standard",
+      "source": "resend/react-email",
+      "license": "Upstream repo license"
+    },
+    "receiving-code-review": {
+      "department": "dev",
+      "tier": "standard",
+      "source": "obra/superpowers",
+      "license": "Upstream repo license"
+    },
+    "requesting-code-review": {
+      "department": "dev",
+      "tier": "standard",
+      "source": "obra/superpowers",
+      "license": "Upstream repo license"
+    },
+    "reverse-engineer-anything": {
+      "department": "dev",
+      "tier": "standard",
+      "source": "local-curated",
+      "license": "Upstream repo license"
+    },
+    "reverse-engineer-marketing": {
+      "department": "marketing",
+      "tier": "standard",
+      "source": "coreyhaines31/marketingskills",
+      "license": "Upstream repo license"
+    },
+    "schema": {
+      "department": "seo",
+      "tier": "standard",
+      "source": "coreyhaines31/marketingskills",
+      "license": "Upstream repo license"
+    },
+    "scroll-experience": {
+      "department": "motion",
+      "tier": "standard",
+      "source": "local-curated",
+      "license": "Upstream repo license"
+    },
+    "securing-github-actions-workflows": {
+      "department": "security",
+      "tier": "standard",
+      "source": "mukul975/Anthropic-Cybersecurity-Skills",
+      "license": "See skill LICENSE"
+    },
+    "securing-serverless-functions": {
+      "department": "security",
+      "tier": "standard",
+      "source": "mukul975/Anthropic-Cybersecurity-Skills",
+      "license": "See skill LICENSE"
+    },
+    "seo-audit": {
+      "department": "seo",
+      "tier": "essential",
+      "source": "coreyhaines31/marketingskills",
+      "license": "Upstream repo license"
+    },
+    "shopify": {
+      "department": "shopify",
+      "tier": "essential",
+      "source": "Shopify/Shopify-AI-Toolkit",
+      "license": "Upstream repo license"
+    },
+    "shopify-liquid-themes": {
+      "department": "shopify",
+      "tier": "essential",
+      "source": "benjaminsehl/liquid-skills",
+      "license": "Upstream repo license"
+    },
+    "shopify-theme-optimization": {
+      "department": "shopify",
+      "tier": "standard",
+      "source": "nexscope-ai/eCommerce-Skills",
+      "license": "Upstream repo license"
+    },
+    "sms": {
+      "department": "marketing",
+      "tier": "standard",
+      "source": "coreyhaines31/marketingskills",
+      "license": "Upstream repo license"
+    },
+    "structured-data-audit": {
+      "department": "seo",
+      "tier": "standard",
+      "source": "squirrelscan/skills",
+      "license": "Upstream repo license"
+    },
+    "supabase": {
+      "department": "dev",
+      "tier": "standard",
+      "source": "supabase/agent-skills",
+      "license": "Upstream repo license"
+    },
+    "systematic-debugging": {
+      "department": "dev",
+      "tier": "essential",
+      "source": "obra/superpowers",
+      "license": "Upstream repo license"
+    },
+    "test-driven-development": {
+      "department": "dev",
+      "tier": "standard",
+      "source": "obra/superpowers",
+      "license": "Upstream repo license"
+    },
+    "testing-api-authentication-weaknesses": {
+      "department": "security",
+      "tier": "standard",
+      "source": "mukul975/Anthropic-Cybersecurity-Skills",
+      "license": "See skill LICENSE"
+    },
+    "testing-api-for-broken-object-level-authorization": {
+      "department": "security",
+      "tier": "standard",
+      "source": "mukul975/Anthropic-Cybersecurity-Skills",
+      "license": "See skill LICENSE"
+    },
+    "testing-api-security-with-owasp-top-10": {
+      "department": "security",
+      "tier": "essential",
+      "source": "mukul975/Anthropic-Cybersecurity-Skills",
+      "license": "See skill LICENSE"
+    },
+    "testing-cors-misconfiguration": {
+      "department": "security",
+      "tier": "standard",
+      "source": "mukul975/Anthropic-Cybersecurity-Skills",
+      "license": "See skill LICENSE"
+    },
+    "testing-for-broken-access-control": {
+      "department": "security",
+      "tier": "standard",
+      "source": "mukul975/Anthropic-Cybersecurity-Skills",
+      "license": "See skill LICENSE"
+    },
+    "testing-for-sensitive-data-exposure": {
+      "department": "security",
+      "tier": "standard",
+      "source": "mukul975/Anthropic-Cybersecurity-Skills",
+      "license": "See skill LICENSE"
+    },
+    "testing-for-xss-vulnerabilities": {
+      "department": "security",
+      "tier": "essential",
+      "source": "mukul975/Anthropic-Cybersecurity-Skills",
+      "license": "See skill LICENSE"
+    },
+    "testing-jwt-token-security": {
+      "department": "security",
+      "tier": "standard",
+      "source": "mukul975/Anthropic-Cybersecurity-Skills",
+      "license": "See skill LICENSE"
+    },
+    "testing-oauth2-implementation-flaws": {
+      "department": "security",
+      "tier": "standard",
+      "source": "mukul975/Anthropic-Cybersecurity-Skills",
+      "license": "See skill LICENSE"
+    },
+    "threejs-react-three-fiber": {
+      "department": "motion",
+      "tier": "standard",
+      "source": "CloudAI-X/threejs-skills",
+      "license": "Upstream repo license"
+    },
+    "threejs-skills": {
+      "department": "motion",
+      "tier": "standard",
+      "source": "local-curated",
+      "license": "Upstream repo license"
+    },
+    "ui-ux-pro-max": {
+      "department": "design",
+      "tier": "essential",
+      "source": "local-curated",
+      "license": "Upstream repo license"
+    },
+    "vercel-composition-patterns": {
+      "department": "dev",
+      "tier": "standard",
+      "source": "vercel-labs/agent-skills",
+      "license": "Upstream repo license"
+    },
+    "vercel-react-best-practices": {
+      "department": "dev",
+      "tier": "standard",
+      "source": "vercel-labs/agent-skills",
+      "license": "Upstream repo license"
+    },
+    "vercel-react-view-transitions": {
+      "department": "design",
+      "tier": "standard",
+      "source": "vercel-labs/agent-skills",
+      "license": "Upstream repo license"
+    },
+    "verification-before-completion": {
+      "department": "dev",
+      "tier": "essential",
+      "source": "obra/superpowers",
+      "license": "Upstream repo license"
+    },
+    "web-perf": {
+      "department": "dev",
+      "tier": "essential",
+      "source": "local-curated",
+      "license": "Upstream repo license"
+    },
+    "writing-plans": {
+      "department": "dev",
+      "tier": "standard",
+      "source": "obra/superpowers",
+      "license": "Upstream repo license"
+    }
+  }
+}
